@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#10251d" />
+  <meta name="color-scheme" content="light" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Farm Voice — a connected field workspace for live crop environment monitoring, camera-based crop inspection and responsible irrigation control." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="premium.css" />
+  <link rel="stylesheet" href="reference-dashboard.css" />
+  <link rel="stylesheet" href="records.css" />
+  <link rel="stylesheet" href="weather.css" />
+  <link rel="stylesheet" href="auth.css" />
+  <link rel="stylesheet" href="crop-doctor.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="config.js"></script>
+  <script>document.documentElement.classList.add('auth-required');</script>
+  <title>Farm Voice — Field Intelligence</title>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20.5 3.5C11 3.5 5 6.8 5 13.2c0 3.2 2.3 5.3 5.3 5.3 6.4 0 9.8-6.1 10.2-15Z"/><path d="M3.5 21c3.3-5.1 6.7-8.2 12.1-11.2"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h3l3-8 5 16 3-8h6"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7L12 2Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.8s7 7.3 7 12a7 7 0 0 1-14 0c0-4.7 7-12 7-12Z"/><path d="M9 16a3 3 0 0 0 3 3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M4 18a2 2 0 0 1 2-2h14M8 7h8M8 11h6"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.2.9-1.2 2-1.4-.5a8 8 0 0 1-1.6.9l-.2 1.5h-2.4l-.3-1.5a8 8 0 0 1-1.7-.9l-1.4.5-1.2-2 1.2-.9a7 7 0 0 1 0-1.9l-1.2-.9 1.2-2 1.4.5a8 8 0 0 1 1.7-.9l.3-1.5h2.4l.2 1.5a8 8 0 0 1 1.6.9l1.4-.5 1.2 2-1.2.9a7 7 0 0 1-.1 1.8Z" transform="translate(-1 -1)"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 2M4 16l2 2a7 7 0 0 0 12.4-3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .4-8 6 6 0 0 0-11.6 1.5A3.3 3.3 0 0 0 7 18Z"/></symbol>
+    <symbol id="i-pump" viewBox="0 0 24 24"><path d="M4 7h10v12H4zM14 10h3l3 3v3h-6M7 7V4h4v3M7 19v2m4-2v2"/><circle cx="9" cy="13" r="2"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3 22 20H2L12 3Z"/><path d="M12 9v5m0 3h.01"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 17v3h16v-3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6.5 12.5a9 9 0 0 1 11 0M10 16a3.5 3.5 0 0 1 4 0M12 20h.01"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v6m6-6v6M7 9h10v3a5 5 0 0 1-5 5v4m0-4a5 5 0 0 1-5-5V9Z"/></symbol>
+  </svg>
+
+  <section class="auth-gate" id="authGate" aria-modal="true" role="dialog" aria-labelledby="authStoryTitle">
+    <div class="auth-frame">
+      <aside class="auth-story">
+        <a class="auth-brand" href="#" aria-label="Farm Voice">
+          <span class="auth-brand-mark">⌁</span>
+          <span class="auth-brand-copy">FARM VOICE<small>FIELD INTELLIGENCE</small></span>
+        </a>
+        <div class="auth-story-copy">
+          <span class="auth-kicker">YOUR FIELD. YOUR WORKSPACE.</span>
+          <h1 id="authStoryTitle">A clearer view of <em>every field.</em></h1>
+          <p>Bring weather, crop records, sensor readings and irrigation into one calm workspace built around your farm.</p>
+          <div class="auth-value-list">
+            <div class="auth-value-item"><span class="auth-value-icon">◌</span> Live field conditions and weather insight</div>
+            <div class="auth-value-item"><span class="auth-value-icon">⌁</span> Crop and irrigation records in one place</div>
+            <div class="auth-value-item"><span class="auth-value-icon">⌘</span> Optional ESP32 monitoring and control</div>
+          </div>
+        </div>
+        <div class="auth-story-foot"><span>FARM VOICE · FIELD INTELLIGENCE</span><strong>WORKSPACE / 01</strong></div>
+      </aside>
+
+      <main class="auth-panel">
+        <div class="auth-panel-top">
+          <span class="auth-panel-kicker">FARM WORKSPACE ACCESS</span>
+          <h2 id="authPanelTitle">Welcome back to your farm</h2>
+          <p class="auth-panel-intro" id="authPanelIntro">Sign in to continue to your field workspace.</p>
+        </div>
+        <div class="auth-tabs" role="tablist" aria-label="Account access">
+          <button class="auth-tab active" type="button" role="tab" aria-selected="true" data-auth-tab="signin">Sign in</button>
+          <button class="auth-tab" type="button" role="tab" aria-selected="false" data-auth-tab="signup">Create account</button>
+        </div>
+
+        <form class="auth-form" id="signInForm" autocomplete="on">
+          <div class="auth-field"><label for="signinIdentifier">Email or User ID</label><input id="signinIdentifier" type="text" name="username" placeholder="name@yourfarm.com or FV-XXXXXXXX" autocomplete="username" required /></div>
+          <div class="auth-field"><label for="signinPassword">Password</label><input id="signinPassword" type="password" name="password" placeholder="Enter your password" minlength="8" autocomplete="current-password" required /></div>
+          <div class="auth-form-row"><label class="auth-check"><input id="rememberSignin" type="checkbox" checked /> Keep me signed in on this device</label><a class="auth-link" href="#" id="showSignupLink">Create an account</a></div>
+          <button class="auth-submit" id="signInButton" type="submit">Sign in to Farm Voice <span>→</span></button>
+        </form>
+
+        <form class="auth-form" id="signUpForm" autocomplete="on" hidden>
+          <div class="auth-field-grid">
+            <div class="auth-field"><label for="signupName">Full name</label><input id="signupName" type="text" placeholder="Your name" autocomplete="name" minlength="2" required /></div>
+            <div class="auth-field"><label for="signupFarm">Farm / organisation</label><input id="signupFarm" type="text" placeholder="Your farm name" autocomplete="organization" minlength="2" required /></div>
+          </div>
+          <div class="auth-field"><label for="signupEmail">Work email</label><input id="signupEmail" type="email" placeholder="you@yourfarm.com" autocomplete="email" required /></div>
+          <div class="auth-field-grid">
+            <div class="auth-field"><label for="signupRole">Your role</label><select id="signupRole" required><option value="Farm Owner">Farm Owner</option><option value="Farm Manager">Farm Manager</option><option value="Farm Authority">Farm Authority</option><option value="Field Supervisor">Field Supervisor</option></select></div>
+            <div class="auth-field"><label for="signupRegion">Farm location <span>(optional)</span></label><input id="signupRegion" type="text" placeholder="District / region" autocomplete="address-level2" /></div>
+          </div>
+          <div class="auth-field-grid">
+            <div class="auth-field"><label for="signupPassword">Create password</label><input id="signupPassword" type="password" placeholder="At least 8 characters" minlength="8" autocomplete="new-password" required /></div>
+            <div class="auth-field"><label for="signupConfirm">Confirm password</label><input id="signupConfirm" type="password" placeholder="Enter it again" minlength="8" autocomplete="new-password" required /></div>
+          </div>
+          <label class="auth-check"><input id="rememberSignup" type="checkbox" checked /> Keep me signed in on this device</label>
+          <button class="auth-submit" id="createAccountButton" type="submit">Create farm workspace <span>→</span></button>
+          <div class="account-created-notice" id="accountCreatedNotice" hidden>
+            <span class="account-created-check">✓</span>
+            <div><strong>Your farm account is ready</strong><small>Your unique User ID is <b id="createdUserId">FV-XXXXXXXX</b>. Keep it for future sign-ins.</small></div>
+            <button type="button" id="showSigninAfterCreate">Use User ID</button>
+          </div>
+          <div class="auth-form-row"><span class="auth-check">Already have a workspace?</span><a class="auth-link" href="#" id="showSigninLink">Sign in instead</a></div>
+        </form>
+
+        <p class="auth-feedback" id="authFeedback" role="status" aria-live="polite"></p>
+        <p class="auth-terms">Your farm workspace keeps its profile, crop records and irrigation history together under your account.</p>
+      </main>
+    </div>
+  </section>
+
+  <div class="mobile-scrim" id="mobileScrim"></div>
+  <div class="app-shell" id="appShell" inert>
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" data-page-link="overview" aria-label="Farm Voice dashboard">
+        <span class="brand-symbol"><svg class="icon"><use href="#i-leaf"/></svg></span>
+        <span class="brand-wordmark">FARM <b>VOICE</b><small>AI SMART AGRICULTURE</small></span>
+      </a>
+      <div class="sidebar-section-label">FARM WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="overview"><svg class="icon"><use href="#i-grid"/></svg><span>Dashboard</span></button>
+        <button class="nav-item" data-page="weather"><svg class="icon"><use href="#i-sun"/></svg><span>Season & Weather</span><span class="nav-mini">NEW</span></button>
+        <button class="nav-item" data-page="crop"><svg class="icon"><use href="#i-scan"/></svg><span>Crop Doctor</span><span class="nav-mini">CAM</span></button>
+        <button class="nav-item" data-page="assistant"><svg class="icon"><use href="#i-spark"/></svg><span>Farm Assistant</span></button>
+        <button class="nav-item" data-page="monitoring"><svg class="icon"><use href="#i-wave"/></svg><span>IoT Monitoring</span></button>
+        <button class="nav-item" data-page="hardware"><svg class="icon"><use href="#i-plug"/></svg><span>Connect hardware</span><span class="nav-mini">COM</span></button>
+        <button class="nav-item" data-page="irrigation"><svg class="icon"><use href="#i-drop"/></svg><span>Irrigation Control</span></button>
+        <button class="nav-item" data-page="history"><svg class="icon"><use href="#i-book"/></svg><span>Farm Records</span></button>
+        <button class="nav-item" data-page="about"><svg class="icon"><use href="#i-settings"/></svg><span>About the platform</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="sidebar-settings" id="sidebarSettings"><svg class="icon"><use href="#i-settings"/></svg><span>Settings</span></button>
+        <div class="sidebar-photo-card">
+          <span class="sidebar-photo-kicker">FIELD INTELLIGENCE</span>
+          <strong>Every decision,<br/>closer to the field.</strong>
+          <button data-page="about">Explore the platform <svg class="icon"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="connection-card">
+          <span class="connection-card-icon"><svg class="icon"><use href="#i-wifi"/></svg></span>
+          <span class="connection-card-copy"><strong id="sidebarConnectionTitle">Device not connected</strong><small id="sidebarConnectionText">Waiting for field telemetry</small></span>
+          <i class="pulse-dot" id="sidebarDot"></i>
+        </div>
+        <div class="sidebar-credit"><span>FARM VOICE</span><b>FIELD / 01</b></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-start">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation"><svg class="icon"><use href="#i-menu"/></svg></button>
+          <label class="global-search" for="globalSearch"><svg class="icon"><use href="#i-spark"/></svg><input id="globalSearch" type="search" placeholder="Search crops, diseases, farm guidance..." autocomplete="off"/><kbd>CTRL K</kbd></label>
+        </div>
+        <div class="topbar-end">
+          <div class="sync-state" id="syncState"><span class="sync-indicator"></span><span id="syncText">API not configured</span></div>
+          <button class="hardware-top-action" id="connectHardwareTopbar" type="button" aria-label="Connect ESP32 hardware" title="Connect ESP32 hardware"><svg class="icon"><use href="#i-plug"/></svg><span>Connect hardware</span></button>
+          <button class="top-action" id="refreshButton" aria-label="Refresh live data" title="Refresh live data"><svg class="icon"><use href="#i-refresh"/></svg></button>
+          <button class="top-action" id="connectBackend" aria-label="Configure backend" title="Connection settings"><svg class="icon"><use href="#i-settings"/></svg></button>
+          <div class="auth-profile-wrap">
+            <button class="profile-chip" id="profileChip" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="authProfileMenu">
+              <span class="profile-monogram" id="profileMonogram">FV</span>
+              <span><b id="profileName">My Farm</b><small id="profileRole">Farm Owner</small></span>
+              <i class="profile-chevron">⌄</i>
+            </button>
+            <div class="auth-profile-menu" id="authProfileMenu" hidden>
+              <div class="auth-menu-user"><b id="authMenuName">Farm user</b><small id="authMenuEmail">owner@example.com</small><span class="auth-menu-role" id="authMenuRole">Farm Owner</span><small id="authMenuFarm">My Farm</small><small class="auth-menu-userid">USER ID · <strong id="authMenuUserId">FV-XXXXXXXX</strong></small></div>
+              <button class="auth-menu-action" id="profileEditOpen" type="button">◉ My profile</button>
+              <button class="auth-menu-action" id="profilePasswordOpen" type="button">⌑ Change password</button>
+              <button class="auth-menu-action danger" id="profileSignOut" type="button">↪ Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <!-- OVERVIEW / REFERENCE-MATCHED DASHBOARD -->
+        <section class="page active dashboard-page" id="page-overview" aria-labelledby="overviewTitle">
+          <section class="dashboard-masthead">
+            <div class="masthead-copy">
+              <span class="masthead-overline"><i></i> YOUR FARM · FIELD OVERVIEW <span id="todayDate">—</span></span>
+              <h1 id="overviewTitle">Good morning, <em>welcome back.</em></h1>
+              <p>Here is your field at a glance. Live readings appear when your ESP32 is connected.</p>
+              <div class="masthead-tags"><span><svg class="icon"><use href="#i-leaf"/></svg> My field</span><span><svg class="icon"><use href="#i-wave"/></svg> Sensor-led monitoring</span></div>
+            </div>
+            <div class="masthead-conditions">
+              <div class="condition-weather"><span class="condition-symbol"><svg class="icon"><use href="#i-sun"/></svg></span><span><small>AMBIENT TEMPERATURE</small><b id="heroTemp">— °C</b></span></div>
+              <div class="condition-divider"></div>
+              <div class="condition-weather"><span class="condition-symbol humidity-symbol"><svg class="icon"><use href="#i-drop"/></svg></span><span><small>AIR HUMIDITY</small><b id="heroHumidity">—%</b></span></div>
+              <div class="condition-foot" id="heroDeviceState">AWAITING FIELD NODE</div>
+            </div>
+          </section>
+
+          <div class="dashboard-kpis">
+            <article class="kpi-card kpi-soil">
+              <span class="kpi-icon"><svg class="icon"><use href="#i-drop"/></svg></span>
+              <div class="kpi-content"><small>SOIL MOISTURE</small><div class="kpi-number"><strong id="soilValue">—</strong><span>%</span></div><div class="kpi-footer"><span class="metric-chip wait" id="soilChip">NO SIGNAL</span><span id="soilHint">Waiting for sensor</span></div><div class="kpi-track"><i id="soilGauge"></i></div></div>
+            </article>
+            <article class="kpi-card kpi-temp">
+              <span class="kpi-icon"><svg class="icon"><use href="#i-sun"/></svg></span>
+              <div class="kpi-content"><small>AIR TEMPERATURE</small><div class="kpi-number"><strong id="tempValue">—</strong><span>°C</span></div><div class="kpi-footer"><span class="metric-chip neutral">DHT22</span><span>Ambient reading</span></div><div class="kpi-track"><i id="tempGauge"></i></div></div>
+            </article>
+            <article class="kpi-card kpi-humidity">
+              <span class="kpi-icon"><svg class="icon"><use href="#i-cloud"/></svg></span>
+              <div class="kpi-content"><small>AIR HUMIDITY</small><div class="kpi-number"><strong id="humidityValue">—</strong><span>%</span></div><div class="kpi-footer"><span class="metric-chip neutral">DHT22</span><span>Relative humidity</span></div><div class="kpi-track"><i id="humidityGauge"></i></div></div>
+            </article>
+            <article class="kpi-card kpi-pump">
+              <span class="kpi-icon"><svg class="icon"><use href="#i-pump"/></svg></span>
+              <div class="kpi-content"><small>IRRIGATION PUMP</small><div class="kpi-number pump-kpi"><strong id="pumpValue">—</strong></div><div class="kpi-footer"><span class="metric-chip wait" id="pumpChip">UNCONFIRMED</span><span id="pumpHint">Awaiting controller</span></div><div class="kpi-track"><i id="pumpGauge"></i></div></div>
+            </article>
+          </div>
+
+          <div class="dashboard-feature-grid">
+            <article class="dashboard-panel irrigation-preview">
+              <div class="dashboard-panel-heading"><div><span class="panel-symbol irrigation-symbol"><svg class="icon"><use href="#i-drop"/></svg></span><div><h2>Smart Irrigation</h2><small>Water management</small></div></div><span class="panel-live-pill" id="overviewAutoLabel">AUTO STATUS UNKNOWN</span></div>
+              <div class="irrigation-photo-card"><div class="photo-overlay-label"><span>FIELD SYSTEM</span><b id="overviewPumpState">PUMP STATE UNKNOWN</b></div><div class="water-drop-decoration"><svg class="icon"><use href="#i-drop"/></svg></div></div>
+              <div class="irrigation-preview-footer"><div class="soil-preview"><small>CURRENT SOIL MOISTURE</small><strong id="ringMoisture">—%</strong><span id="irrigationAdvice">Waiting for field data</span></div><button class="round-action" data-go="irrigation" aria-label="Open irrigation controls"><svg class="icon"><use href="#i-arrow"/></svg></button></div>
+              <button class="panel-main-action" data-go="irrigation">Open irrigation controls <svg class="icon"><use href="#i-arrow"/></svg></button>
+            </article>
+
+            <article class="dashboard-panel crop-preview-panel">
+              <div class="dashboard-panel-heading"><div><span class="panel-symbol crop-symbol"><svg class="icon"><use href="#i-scan"/></svg></span><div><h2>Crop Doctor</h2><small>Plant inspection studio</small></div></div><span class="panel-live-pill muted">CAMERA READY</span></div>
+              <div class="crop-preview-body">
+                <div class="crop-reference-image"><img src="assets/tomato-leaf.webp" alt="Reference photograph of a tomato leaf with visible leaf spotting"/><span class="reference-stamp">REFERENCE IMAGE</span><span class="crop-frame-corner corner-tl"></span><span class="crop-frame-corner corner-tr"></span><span class="crop-frame-corner corner-bl"></span><span class="crop-frame-corner corner-br"></span></div>
+                <div class="crop-preview-copy"><span class="crop-mini-kicker">IMAGE INSPECTION</span><h3>Look closer<br/>at every leaf.</h3><p>Capture a leaf photograph, compare visible patterns with plant-health references and review practical next steps.</p><button class="button button-lime" data-go="crop"><svg class="icon"><use href="#i-camera"/></svg> Open crop camera</button><small class="model-note">NO DIAGNOSIS HAS BEEN RUN</small></div>
+              </div>
+            </article>
+
+            <article class="dashboard-panel assistant-preview">
+              <div class="dashboard-panel-heading"><div><span class="panel-symbol assistant-symbol"><svg class="icon"><use href="#i-spark"/></svg></span><div><h2>Farm Assistant</h2><small>Knowledge & guidance</small></div></div><span class="panel-live-pill muted">LOCAL GUIDE · 50 TOPICS</span></div>
+              <div class="assistant-intro"><span class="assistant-orb"><svg class="icon"><use href="#i-spark"/></svg></span><p>Ask about crop care, soil health, pests or irrigation planning.</p></div>
+              <div class="assistant-suggestions"><button data-go="assistant"><svg class="icon"><use href="#i-leaf"/></svg> Improve soil structure <svg class="icon arrow"><use href="#i-arrow"/></svg></button><button data-go="assistant"><svg class="icon"><use href="#i-sun"/></svg> Understand leaf symptoms <svg class="icon arrow"><use href="#i-arrow"/></svg></button><button data-go="assistant"><svg class="icon"><use href="#i-drop"/></svg> Review watering needs <svg class="icon arrow"><use href="#i-arrow"/></svg></button></div>
+              <button class="assistant-open-link" data-go="assistant">Open farming assistant <svg class="icon"><use href="#i-arrow"/></svg></button>
+            </article>
+          </div>
+
+          <div class="dashboard-insights-grid">
+            <article class="dashboard-panel intelligence-panel">
+              <div class="dashboard-panel-heading intelligence-heading"><div><span class="panel-symbol chart-symbol"><svg class="icon"><use href="#i-wave"/></svg></span><div><h2>Farm intelligence</h2><small>Historical sensor patterns</small></div></div><div class="chart-period-tag">LIVE API HISTORY</div></div>
+              <div class="intelligence-chart-wrap"><div class="chart-y-labels"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div><div class="intelligence-chart-area"><canvas id="overviewChart" aria-label="Historical soil moisture, air temperature and humidity chart"></canvas><div class="chart-empty" id="chartEmpty"><b>Field history will appear here</b><small>Connect the ESP32 and save at least two sensor readings to build your trend.</small></div></div></div>
+              <div class="intelligence-legend"><span><i class="legend-soil"></i> Soil moisture <small>%</small></span><span><i class="legend-temp"></i> Air temperature <small>°C</small></span><span><i class="legend-humidity"></i> Humidity <small>%</small></span></div>
+              <div class="chart-foot"><span>Temperature uses a 0–40 °C display scale.</span><button class="quiet-link" data-go="history">View full history <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+            </article>
+            <article class="dashboard-panel insight-panel">
+              <div class="dashboard-panel-heading"><div><span class="panel-symbol insight-symbol"><svg class="icon"><use href="#i-shield"/></svg></span><div><h2>System insight</h2><small>Connection & sensor readiness</small></div></div><span class="insight-index">01 / 04</span></div>
+              <div class="readiness-visual"><div class="readiness-ring" id="readinessRing"><div><strong id="readinessValue">0/4</strong><small>SYSTEMS</small></div></div><div class="readiness-copy"><b id="readinessTitle">Waiting for signals</b><p id="readinessText">Connect the API and field controller to see verified system status.</p></div></div>
+              <div class="insight-status-list"><div><span><i class="status-dot" id="statusApiDot"></i> API service</span><b id="statusApi">Not configured</b></div><div><span><i class="status-dot" id="statusEspDot"></i> ESP32 controller</span><b id="statusEsp">Waiting</b></div><div><span><i class="status-dot" id="statusSoilDot"></i> Soil probe</span><b id="statusSoil">Waiting</b></div><div><span><i class="status-dot" id="statusDhtDot"></i> DHT22 sensor</span><b id="statusDht">Waiting</b></div></div>
+              <button class="insight-action" data-go="monitoring">Inspect system health <svg class="icon"><use href="#i-arrow"/></svg></button>
+            </article>
+          </div>
+        </section>
+
+        <!-- SEASONAL CROP PLANNER + WEATHER -->
+        <section class="page" id="page-weather" aria-labelledby="weatherTitle">
+          <div class="page-intro">
+            <div><div class="eyebrow"><span class="eyebrow-mark"></span> FIELD FORECAST · SEASONAL PLANNING</div><h1 id="weatherTitle">Plan with the <em>weather.</em></h1><p class="page-subtitle">Location-aware weather, a seven-day outlook and seasonal crop suggestions that consider your local date and saved soil-moisture history.</p></div>
+            <span class="feature-availability">OPEN-METEO LIVE WEATHER</span>
+          </div>
+
+          <article class="surface-card weather-toolbar">
+            <div class="weather-location-field"><label for="weatherLocationInput">FARM LOCATION</label><div class="weather-location-row"><input id="weatherLocationInput" type="search" placeholder="Search town, district or postal code" autocomplete="off"/><select id="weatherLocationResults" aria-label="Choose matching location" hidden><option value="">Choose location</option></select></div></div>
+            <button class="button button-dark" id="weatherSearchButton" type="button">Search location</button>
+            <button class="button button-soft" id="weatherUseLocation" type="button" title="Request a precise GPS fix from this device">◎ Precise GPS location</button>
+            <button class="button button-soft" id="weatherRefresh" type="button"><svg class="icon"><use href="#i-refresh"/></svg> Refresh</button>
+          </article>
+          <div class="weather-location-meta"><span class="weather-status" id="weatherStatus"><i></i><span id="weatherStatusText">Choose your farm location to load a forecast.</span></span><span id="weatherUpdated">Not updated yet</span></div>
+
+          <section class="weather-location-card surface-card" aria-labelledby="weatherMapTitle">
+            <div class="weather-location-card-head">
+              <div><span class="section-eyebrow">FIELD POSITION · LIVE LOCATION</span><h2 id="weatherMapTitle">Your field, on the map.</h2><p>Use precise device GPS or choose a town above. The animated marker shows the selected weather point.</p></div>
+              <span class="weather-location-chip" id="weatherLocationSource"><i></i><span>LOCATION NOT SET</span></span>
+            </div>
+            <div class="weather-map-layout">
+              <div class="weather-map-frame">
+                <div id="weatherMiniMap" class="weather-mini-map" role="application" aria-label="Interactive mini map showing the selected farm location">
+                  <div class="weather-map-placeholder"><span class="weather-map-placeholder-icon">⌖</span><b>Map waiting for location</b><small>Choose a place or allow precise GPS access.</small></div>
+                </div>
+                <div class="weather-map-corner-label"><span class="weather-map-live-dot"></span> FIELD POSITION</div>
+              </div>
+              <aside class="weather-map-details">
+                <div class="weather-map-weatherline"><span id="weatherMapConditionIcon">🌤️</span><div><small>CURRENT SKY</small><b id="weatherMapCondition">Waiting for weather</b></div></div>
+                <div class="weather-map-detail-grid">
+                  <div class="weather-map-detail"><small>DAY / NIGHT</small><b id="weatherDayNight">—</b></div>
+                  <div class="weather-map-detail"><small>LOCAL TIME</small><b id="weatherMapLocalTime">—</b></div>
+                  <div class="weather-map-detail"><small>COORDINATES</small><b id="weatherMapCoordinates">—</b></div>
+                  <div class="weather-map-detail"><small>GPS ACCURACY</small><b id="weatherMapAccuracy">—</b></div>
+                  <div class="weather-map-detail"><small>TIME ZONE</small><b id="weatherMapTimeZone">—</b></div>
+                  <div class="weather-map-detail"><small>LOCATION SOURCE</small><b id="weatherMapSourceText">—</b></div>
+                </div>
+                <a class="weather-map-open" id="weatherOpenMap" href="https://www.openstreetmap.org/" target="_blank" rel="noopener">Open larger map <span>↗</span></a>
+                <p class="weather-map-privacy">Your exact coordinates stay in this browser. They are used for the weather lookup and map; Farm Voice does not send them to its own backend.</p>
+              </aside>
+            </div>
+            <div class="weather-map-attribution">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></div>
+          </section>
+
+          <div class="weather-date-ribbon">
+            <div class="date-main"><strong id="weatherDateMain">Local date will appear here</strong><span id="weatherDateSecondary">Year · month · agricultural year</span></div>
+            <span class="season-pill" id="weatherSeasonPill">SEASON PENDING</span>
+          </div>
+
+          <section class="weather-hero" aria-label="Current weather">
+            <div class="weather-current">
+              <div class="weather-current-top"><div class="weather-current-icon" id="weatherCurrentIcon">🌤️</div><div><div class="weather-current-temp" id="weatherCurrentTemp">—<small>°C</small></div><div class="weather-current-condition" id="weatherCurrentCondition">Waiting for weather data</div></div></div>
+              <div class="weather-current-place" id="weatherCurrentPlace">No location selected</div>
+              <div class="weather-current-time" id="weatherCurrentTime">Use location search or device location to begin.</div>
+            </div>
+            <div class="weather-hero-side">
+              <div class="weather-hero-stat"><span>RELATIVE HUMIDITY</span><b id="weatherHumidity">—</b></div>
+              <div class="weather-hero-stat"><span>WIND SPEED</span><b id="weatherWind">—</b></div>
+              <div class="weather-hero-stat"><span>PRECIPITATION NOW</span><b id="weatherRainNow">—</b></div>
+              <div class="weather-hero-stat"><span>7-DAY RAIN TOTAL</span><b id="weatherRainWeek">—</b></div>
+            </div>
+          </section>
+
+          <div class="dashboard-kpis weather-kpis">
+            <article class="kpi-card kpi-temp"><span class="kpi-icon"><svg class="icon"><use href="#i-sun"/></svg></span><div class="kpi-content"><small>7-DAY RAIN CHANCE PEAK</small><div class="kpi-number"><strong id="weatherRainProbability">—</strong></div><div class="kpi-footer"><span>Daily forecast probability</span></div></div></article>
+            <article class="kpi-card kpi-soil"><span class="kpi-icon"><svg class="icon"><use href="#i-drop"/></svg></span><div class="kpi-content"><small>REFERENCE ET₀ · 7 DAYS</small><div class="kpi-number"><strong id="weatherET0">—</strong></div><div class="kpi-footer"><span>Modelled reference evapotranspiration</span></div></div></article>
+            <article class="kpi-card kpi-humidity"><span class="kpi-icon"><svg class="icon"><use href="#i-leaf"/></svg></span><div class="kpi-content"><small>PLANNING SEASON</small><div class="kpi-number"><strong id="weatherSeasonShort">—</strong></div><div class="kpi-footer"><span id="weatherCropRecordCount">0 crop records available</span></div></div></article>
+            <article class="kpi-card kpi-pump"><span class="kpi-icon"><svg class="icon"><use href="#i-wave"/></svg></span><div class="kpi-content"><small>PAST 7-DAY RAIN</small><div class="kpi-number"><strong id="weatherPastRain">—</strong></div><div class="kpi-footer"><span id="weatherPastRainDetails">Recent weather history</span></div></div></article>
+          </div>
+
+          <div class="weather-section-heading"><div><h2>Seven-day forecast</h2><p>Daily minimum/maximum temperature and precipitation probability.</p></div></div>
+          <div class="weather-forecast-grid" id="weatherForecastGrid"><div class="weather-loading">Select a location to load forecast cards.</div></div>
+
+          <div class="weather-panels-grid">
+            <article class="surface-card weather-panel">
+              <div class="card-heading"><div><span class="section-eyebrow">FIELD PLANNING · WEATHER OUTLOOK</span><h3>Rain and field conditions</h3><p>Use the forecast to plan sowing, spraying and field work. Check local advisories before acting.</p></div></div>
+              <div id="weatherOutlookRows"><div class="weather-loading">Weather outlook will appear after location selection.</div></div>
+              <div class="weather-disclaimer"><svg class="icon"><use href="#i-info"/></svg><span>Forecasts are model guidance, not guarantees. Rainfall at your exact field can differ from the gridded forecast. Do not use this page as a substitute for official severe-weather alerts.</span></div>
+            </article>
+            <article class="surface-card weather-panel">
+              <div class="card-heading"><div><span class="section-eyebrow">SOIL HISTORY · LAST 30 DAYS</span><h3>Your field moisture pattern</h3><p>Uses saved ESP32 soil-moisture percentage samples from this browser.</p></div></div>
+              <div id="weatherSoilContext"><div class="weather-soil-empty">Connect the ESP32 and collect soil history to personalise the crop-planning notes.</div></div>
+            </article>
+          </div>
+
+          <div class="weather-section-heading"><div><h2>Seasonal crop suggestions</h2><p id="weatherSeasonExplanation">Recommendations will use the selected location's local month and season.</p></div></div>
+          <div class="weather-crop-list" id="weatherCropSuggestions"><div class="weather-loading">Choose a location to calculate seasonal suggestions.</div></div>
+          <div class="weather-crop-caution" id="weatherCropNote">Crop selection must also consider soil texture, pH, nutrients, water access, crop rotation, variety and local agricultural guidance.</div>
+          <div class="weather-attribution" id="weatherAttribution">Weather service attribution will appear here.</div>
+          <div class="notice notice-quiet"><svg class="icon"><use href="#i-shield"/></svg><p>Weather data are provided by Open-Meteo. The free hosted API is for non-commercial use; commercial deployment requires an appropriate Open-Meteo licence. Crop suggestions are broad India season candidates, not field-specific agronomic prescriptions. Verify sowing dates and varieties with your local agriculture department or university.</p></div>
+        </section>
+
+        <!-- MONITORING -->
+        <section class="page" id="page-monitoring" aria-labelledby="monitoringTitle">
+          <div class="page-intro"><div><div class="eyebrow"><span class="eyebrow-mark"></span> FIELD TELEMETRY</div><h1 id="monitoringTitle">Know your <em>conditions.</em></h1><p class="page-subtitle">Live readings and sensor reliability, sourced from your connected ESP32.</p></div><div class="page-intro-meta"><span class="meta-label">LAST PACKET</span><strong id="monitorLastPacket">—</strong></div></div>
+          <div class="connection-banner" id="monitorBanner"><span class="banner-symbol"><svg class="icon"><use href="#i-wifi"/></svg></span><div><b id="monitorConnectionTitle">ESP32 not connected</b><p id="monitorConnectionText">Connect the ESP32 from the Hardware page. Irrigation control does not require a cloud API.</p></div><button class="button button-dark" id="monitorConfigure">Configure API</button></div>
+          <div class="monitor-metrics">
+            <article class="monitor-metric-card"><span class="monitor-card-label">SOIL MOISTURE <i class="metric-pulse" id="monitorSoilPulse"></i></span><div><strong id="soilValue2">—</strong><em>%</em></div><div class="monitor-bar"><i id="soilRange"></i></div><footer><span>CALIBRATED MOISTURE PERCENTAGE</span><span>GPIO 34</span></footer></article>
+            <article class="monitor-metric-card"><span class="monitor-card-label">AIR TEMPERATURE</span><div><strong id="tempValue2">—</strong><em>°C</em></div><div class="metric-note">DHT22 ambient reading</div><footer><span>Sensor: DHT22</span><span>GPIO 18</span></footer></article>
+            <article class="monitor-metric-card"><span class="monitor-card-label">AIR HUMIDITY</span><div><strong id="humidityValue2">—</strong><em>%</em></div><div class="monitor-bar"><i id="humidityRange"></i></div><footer><span>Relative humidity</span><span>DHT22</span></footer></article>
+          </div>
+          <div class="monitor-grid">
+            <article class="surface-card graph-panel"><div class="card-heading"><div><span class="section-eyebrow">RECENT TELEMETRY</span><h3>Moisture over time</h3></div><select id="historyLimit" class="select-small" aria-label="History record count"><option value="24">Last 24 records</option><option value="100">Last 100 records</option><option value="250">Last 250 records</option></select></div><div class="chart-holder history-chart-holder"><canvas id="monitorChart" aria-label="Soil moisture history chart"></canvas><div class="chart-empty" id="monitorChartEmpty"><b>Waiting for historical readings</b><small>The graph will be drawn from saved sensor records, not generated values.</small></div></div><div class="graph-foot"><span>Source: local serial session or saved API history</span><span id="historyCount">0 records</span></div></article>
+            <article class="surface-card sensor-integrity"><div class="card-heading"><div><span class="section-eyebrow">HARDWARE STATUS</span><h3>Sensor integrity</h3></div><span class="integrity-icon"><svg class="icon"><use href="#i-shield"/></svg></span></div><div class="integrity-row"><span class="integrity-symbol soil"><svg class="icon"><use href="#i-drop"/></svg></span><div><b>Capacitive soil probe</b><small>Analog input · GPIO 34</small></div><strong class="state-text" id="soilState">WAITING</strong></div><div class="integrity-row"><span class="integrity-symbol dht"><svg class="icon"><use href="#i-sun"/></svg></span><div><b>DHT22 module</b><small>Temperature + humidity · GPIO 18</small></div><strong class="state-text" id="dhtState">WAITING</strong></div><div class="integrity-row"><span class="integrity-symbol board"><svg class="icon"><use href="#i-grid"/></svg></span><div><b>ESP32 controller</b><small>Last telemetry packet</small></div><strong class="state-text" id="controllerState">OFFLINE</strong></div></article>
+          </div>
+          <div class="notice notice-quiet"><svg class="icon"><use href="#i-shield"/></svg><p>Soil moisture percentage depends on calibration for your specific probe and soil. The DHT22 measures ambient air temperature and humidity, not soil temperature.</p></div>
+        </section>
+
+        <!-- HARDWARE CONNECTION / LOCAL WINDOWS COM PORT -->
+        <section class="page hardware-page" id="page-hardware" aria-labelledby="hardwareTitle">
+          <div class="page-intro">
+            <div><div class="eyebrow"><span class="eyebrow-mark"></span> DEVICE SETUP · LOCAL HARDWARE AGENT</div><h1 id="hardwareTitle">Connect your <em>field hardware.</em></h1><p class="page-subtitle">Connect the original ESP32 DevKit V1 over USB serial or Windows Bluetooth Classic SPP. The local companion safely lists COM ports, opens one connection, and streams real controller telemetry into this dashboard.</p></div>
+            <span class="hardware-browser-badge" id="hardwareBrowserSupport">LOCAL AGENT CHECKING</span>
+          </div>
+
+          <div class="hardware-connection-grid">
+            <article class="surface-card hardware-main-card">
+              <div class="card-heading hardware-card-heading"><div><span class="section-eyebrow">WINDOWS DEVICE MANAGER</span><h3>USB / Bluetooth serial</h3><p>Choose the COM port that Windows assigned to your ESP32.</p></div><span class="hardware-state-pill" id="hardwareStatePill"><i></i> NOT CONNECTED</span></div>
+              <div class="hardware-methods"><span><svg class="icon"><use href="#i-grid"/></svg> USB serial</span><span><svg class="icon"><use href="#i-bluetooth"/></svg> Bluetooth Classic SPP</span><span><svg class="icon"><use href="#i-shield"/></svg> Local-only control</span></div>
+              <div class="hardware-form-grid">
+                <div class="hardware-field hardware-port-field">
+                  <label class="field-label" for="hardwarePortSelect">DETECTED WINDOWS COM PORTS</label>
+                  <div class="hardware-port-row">
+                    <select id="hardwarePortSelect" class="field-control"><option value="">Start the local hardware agent first</option></select>
+                    <button class="button button-soft hardware-icon-button" id="refreshHardwarePorts" type="button" aria-label="Scan Windows COM ports" title="Scan Windows COM ports"><svg class="icon"><use href="#i-refresh"/></svg></button>
+                  </div>
+                  <small class="hardware-help" id="hardwarePortHelp">The list is read from Windows using pySerial. It is not a browser permission list.</small>
+                </div>
+                <div class="hardware-field">
+                  <label class="field-label" for="hardwareBaud">BAUD RATE</label>
+                  <select id="hardwareBaud" class="field-control"><option value="115200" selected>115200 baud · ESP32 default</option><option value="9600">9600 baud</option><option value="19200">19200 baud</option><option value="38400">38400 baud</option><option value="57600">57600 baud</option></select>
+                  <small class="hardware-help">Must match Serial.begin() in the ESP32 firmware.</small>
+                </div>
+              </div>
+              <div class="hardware-actions">
+                <button class="button button-soft" id="chooseHardwarePort" type="button"><svg class="icon"><use href="#i-refresh"/></svg> Scan COM ports</button>
+                <button class="button button-dark" id="connectHardware" type="button" disabled><svg class="icon"><use href="#i-plug"/></svg> Connect hardware</button>
+                <button class="button button-danger" id="disconnectHardware" type="button" hidden>Disconnect</button>
+              </div>
+              <div class="hardware-selected-info" id="hardwarePortMeta">No COM port selected.</div>
+              <div class="hardware-status-message" id="hardwareConnectStatus" role="status" aria-live="polite"><i></i><span>Start the Farm Voice local hardware agent to enumerate COM ports.</span></div>
+              <div class="hardware-note hardware-picker-note"><svg class="icon"><use href="#i-info"/></svg><span><b>Bluetooth Classic setup:</b> Pair <b>ESP32_SOIL_MONITOR</b> in Windows Bluetooth settings, then create an <b>Outgoing COM port</b> for its Serial Port Profile (SPP). If no port appears, open Device Manager → Ports (COM & LPT), check the Bluetooth COM Ports tab, and rescan. For USB, use a data-capable cable and a working CP210x / CH340 driver. Close Arduino Serial Monitor before connecting.</span></div>
+            </article>
+
+            <article class="surface-card hardware-cloud-card">
+              <span class="section-eyebrow">LOCAL CONTROL · REMOTE API LATER</span><h3>Run Farm Voice on this PC</h3>
+              <p>Direct Bluetooth Classic / USB control is handled by the local Windows companion using pySerial. It serves this dashboard on 127.0.0.1 and never exposes your PC serial ports to a hosted website.</p>
+              <div class="hardware-cloud-status"><span class="cloud-status-icon"><svg class="icon"><use href="#i-terminal"/></svg></span><div><b id="hardwareCloudStatus">Local hardware agent not checked</b><small id="hardwareCloudDetail">Launch start_windows.bat from the extracted Farm Voice project folder.</small></div></div>
+              <div class="hardware-note"><svg class="icon"><use href="#i-shield"/></svg><span>The local agent binds only to 127.0.0.1. Remote/mobile control will be added later through the secured Farm Voice API and ESP32 Wi-Fi firmware.</span></div>
+            </article>
+          </div>
+
+          <div class="hardware-tools-grid">
+            <article class="surface-card hardware-commands-card">
+              <div class="card-heading"><div><span class="section-eyebrow">ESP32 SERIAL COMMANDS</span><h3>Device tools & irrigation</h3></div><span class="hardware-command-tag">FARM VOICE FIRMWARE</span></div>
+              <p class="hardware-command-intro">Commands are sent directly over the selected COM port. The ESP32 keeps controlling the pump locally when this website disconnects.</p>
+              <div class="hardware-command-grid">
+                <button class="hardware-command-button" data-serial-command="HELP" type="button"><b>HELP</b><small>List firmware commands</small></button>
+                <button class="hardware-command-button" data-serial-command="STATUS" type="button"><b>STATUS</b><small>Read mode and sensor values</small></button>
+                <button class="hardware-command-button" data-serial-command="CAL DRY" type="button"><b>CAL DRY</b><small>Save dry-soil reference</small></button>
+                <button class="hardware-command-button" data-serial-command="CAL WET" type="button"><b>CAL WET</b><small>Save watered-soil reference</small></button>
+                <button class="hardware-command-button" data-serial-command="CAL RESET" type="button"><b>CAL RESET</b><small>Restore percentage defaults</small></button>
+                <button class="hardware-command-button" data-serial-command="PUMP ON" type="button"><b>MANUAL ON</b><small>Manual override · 10 seconds</small></button>
+                <button class="hardware-command-button" data-serial-command="PUMP OFF" type="button"><b>MANUAL OFF</b><small>Manual override · 10 seconds</small></button>
+                <button class="hardware-command-button" data-serial-command="AUTO ON" type="button"><b>AUTO ON</b><small>Resume 30% / 80% control</small></button>
+                <button class="hardware-command-button" data-serial-command="AUTO OFF" type="button"><b>AUTO OFF</b><small>Persistently disable automation</small></button>
+                
+              </div>
+              <div class="hardware-custom-command"><label class="field-label" for="hardwareCommandInput">SEND A CUSTOM COMMAND</label><div><input id="hardwareCommandInput" class="field-control" type="text" maxlength="63" placeholder="Type a supported firmware command…"/><button class="button button-dark" id="sendHardwareCommand" type="button" disabled>Send</button></div></div>
+              <div class="hardware-calibration-warning"><svg class="icon"><use href="#i-warning"/></svg><span>The percentage scale starts with default reference estimates. For better accuracy, select MANUAL mode, capture CAL DRY in representative dry soil, then capture CAL WET in thoroughly watered soil at the same probe depth. Verify the percentage after calibration. The ESP32 continues operating without this website.</span></div>
+            </article>
+
+            <article class="surface-card hardware-console-card">
+              <div class="card-heading"><div><span class="section-eyebrow">LIVE SERIAL MONITOR</span><h3>Device output</h3></div><div class="hardware-console-tools"><span id="hardwareConsoleCount">0 lines</span><button class="button button-soft hardware-clear-button" id="clearHardwareConsole" type="button">Clear</button></div></div>
+              <pre class="hardware-console" id="hardwareConsole" aria-live="polite"><span class="console-muted">Farm Voice local serial console ready. Select a Windows COM port and connect…</span></pre>
+              <div class="hardware-console-footer"><span><i></i> <b id="hardwareConsoleState">PORT CLOSED</b></span><span id="hardwareConsoleBaud">115200 BAUD</span></div>
+            </article>
+          </div>
+          <div class="notice notice-quiet hardware-compatibility-note"><svg class="icon"><use href="#i-info"/></svg><p><b>Important pin check:</b> GPIO34 is input-only and is used only for the soil probe. This firmware drives a single active-HIGH pump-driver input from GPIO25. Do not wire GPIO26 as a pump output for this build. Use a logic-compatible relay/MOSFET driver or the documented one-direction L298N arrangement, a separate pump supply and a shared ground. Never connect a pump directly to an ESP32 pin.</p></div>
+
+          <div class="hardware-detail-grid">
+            <article class="surface-card hardware-reference-card">
+              <div class="card-heading"><div><span class="section-eyebrow">WIRING REFERENCE · ESP32 DEVKIT V1</span><h3>Hardware pin map</h3><p>Use these pin assignments for the current Farm Voice firmware.</p></div><span class="hardware-command-tag">ESP32-WROOM-32</span></div>
+              <div class="pin-map-table">
+                <div class="pin-map-row"><b>Capacitive soil sensor</b><span>AOUT → GPIO34 · VCC → 3.3V · GND → GND</span><em>ADC INPUT</em></div>
+                <div class="pin-map-row"><b>DHT22 module</b><span>DATA → GPIO18 · VCC → 3.3V · GND → GND</span><em>CLIMATE</em></div>
+                <div class="pin-map-row"><b>16×2 I²C LCD</b><span>SDA → GPIO21 · SCL → GPIO22 · VCC → 5V/VIN · GND → GND</span><em>DISPLAY</em></div>
+                <div class="pin-map-row"><b>Pump driver input</b><span>IN/SIG → GPIO25 · active HIGH · external pump supply</span><em>OUTPUT</em></div>
+                <div class="pin-map-row"><b>Status LED</b><span>Onboard LED commonly GPIO2 · board dependent</span><em>STATUS</em></div>
+              </div>
+              <div class="hardware-note"><svg class="icon"><use href="#i-warning"/></svg><span><b>Electrical safety:</b> ESP32 GPIO is not a pump power source. Keep the pump supply disconnected during first upload and output checks. Check LCD backpack pull-ups; if SDA/SCL are pulled to 5V, use a bidirectional I²C level shifter because ESP32 GPIO is not 5V tolerant.</span></div>
+            </article>
+            <article class="surface-card hardware-reference-card">
+              <div class="card-heading"><div><span class="section-eyebrow">CONTROL POLICY · CURRENT FIRMWARE</span><h3>How irrigation behaves</h3></div><span class="hardware-command-tag">LOCAL FAILSAFE</span></div>
+              <div class="logic-steps">
+                <div><span class="logic-number">01</span><div><b>Dry threshold</b><p>At or below <strong>30%</strong>, the standalone ESP32 starts the pump whenever AUTO mode is selected.</p></div></div>
+                <div><span class="logic-number">02</span><div><b>Hysteresis band</b><p>Between 30% and 80%, the current automatic pump state is retained. The controller does not chatter at one threshold.</p></div></div>
+                <div><span class="logic-number">03</span><div><b>Wet threshold</b><p>At or above <strong>80%</strong>, an automatic pump run stops.</p></div></div>
+                <div><span class="logic-number">04</span><div><b>Temporary manual overrides</b><p>Manual ON or OFF overrides the automatic controller for exactly 10 seconds. After the timer expires, AUTO resumes locally without requiring the website.</p></div></div>
+                <div><span class="logic-number">05</span><div><b>Standalone operation</b><p>Automatic watering runs on the ESP32 without the website, PC or internet. A short BOOT press starts a 10-second manual ON/OFF override; a long BOOT press returns to AUTO immediately.</p></div></div>
+              </div>
+            </article>
+          </div>
+          <div class="hardware-detail-grid hardware-detail-bottom">
+            <article class="surface-card hardware-reference-card">
+              <div class="card-heading"><div><span class="section-eyebrow">FIRST CONNECTION CHECKLIST</span><h3>Connect in the right order</h3></div></div>
+              <ol class="setup-checklist">
+                <li>Install the current firmware on an original ESP32 DevKit V1 / ESP32-WROOM-32 board. Bluetooth Classic SPP is not supported by ESP32-S3/C3 boards.</li>
+                <li>Pair <b>ESP32_SOIL_MONITOR</b> in Windows Bluetooth settings or connect a data-capable USB cable. For Bluetooth, choose the Windows <b>outgoing SPP COM port</b>.</li>
+                <li>Run <b>start_windows.bat</b>, keep its terminal open, refresh COM ports, select the ESP32 and connect at <b>115200 baud</b>.</li>
+                <li>Wait for live soil, temperature, humidity and pump-state telemetry. Close Arduino Serial Monitor because one COM port cannot be shared.</li>
+                <li>Keep the pump supply disconnected. Verify GPIO25 and the driver with a meter or safe indicator before a supervised pump test.</li>
+              </ol>
+            </article>
+            <article class="surface-card hardware-reference-card">
+              <div class="card-heading"><div><span class="section-eyebrow">CALIBRATION GUIDE</span><h3>Personalise the soil scale</h3></div></div>
+              <div class="calibration-sequence"><div><b>1 · AUTO OFF</b><span>Stop automatic control before calibrating.</span></div><div><b>2 · CAL DRY</b><span>Place the probe at the intended depth in representative dry soil and capture the dry reference.</span></div><div><b>3 · CAL WET</b><span>Use the same depth in thoroughly watered soil. The references must differ by more than 200 ADC counts.</span></div><div><b>4 · VERIFY</b><span>Confirm a sensible moisture percentage and AUTO status in live telemetry before connecting the pump supply.</span></div></div>
+              <p class="hardware-reference-foot">Default 3300 / 1080 references are estimates, not universal sensor values. The displayed moisture percentage is relative to the saved reference pair; it is not a laboratory soil-water measurement.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- CROP DOCTOR / LOCAL REFERENCE-BASED ASSESSMENT -->
+        <section class="page crop-doctor-page" id="page-crop" aria-labelledby="cropTitle">
+          <div class="cd-hero">
+            <div class="cd-hero-copy">
+              <div class="eyebrow"><span class="eyebrow-mark"></span> FARM VOICE · PLANT HEALTH</div>
+              <h1 id="cropTitle">Crop Doctor. <em>Understand the signs.</em></h1>
+              <p class="page-subtitle">Screen a single leaf photograph with the optional local MobileNetV2 plant model, add visible symptoms and review your farm’s saved weather, soil and watering context.</p>
+              <div class="cd-hero-pills"><span><i class="cd-dot"></i> 38 disease / healthy classes</span><span><i class="cd-dot"></i> 14 supported crop types</span><span><i class="cd-dot"></i> Local image processing</span></div>
+            </div>
+            <div class="cd-hero-art" aria-hidden="true"><div class="cd-hero-orbit orbit-one"></div><div class="cd-hero-orbit orbit-two"></div><div class="cd-leaf-mark">✦</div><div class="cd-hero-art-caption">FIELD HEALTH / 01</div></div>
+          </div>
+
+          <div class="cd-library-bar surface-card">
+            <div class="cd-library-mark"><svg class="icon"><use href="#i-book"/></svg></div>
+            <div class="cd-library-copy"><strong>Offline plant screening model</strong><span id="cropModelStatus" aria-live="polite">Checking local MobileNetV2 and tomato fallback…</span><small>For multi-crop screening, run <b>Install_Crop_AI_Model.bat</b> once from the extracted project folder.</small></div>
+            <div class="cd-library-count"><strong id="cropRefCount">— / 20</strong><span>tomato fallback views</span></div>
+            <button class="button button-soft cd-library-retry" id="retryCropLibrary" type="button" hidden>Retry library</button>
+            <div class="cd-library-progress"><span id="cropRefProgress"></span></div>
+          </div>
+
+          <div class="cd-main-grid">
+            <article class="surface-card cd-capture-card">
+              <div class="cd-card-head"><div><span class="section-eyebrow">01 / IMAGE CAPTURE</span><h3>Inspect a leaf</h3><p>Frame one affected leaf in natural light; keep it sharp and close.</p></div><span class="cd-camera-state" id="cameraState"><i></i> CAMERA OFF</span></div>
+              <div class="cd-camera-stage" id="cameraStage">
+                <div class="camera-empty" id="cameraEmpty"><div class="cd-camera-illustration"><span><svg class="icon"><use href="#i-camera"/></svg></span><i class="cd-scan-line"></i></div><b>Your leaf inspection starts here</b><p>Use your camera or select a saved photograph. Keep one leaf in focus and fill roughly 60–80% of the frame. Avoid backlight, blur and busy backgrounds.</p></div>
+                <video id="cameraVideo" playsinline autoplay muted hidden></video>
+                <img id="photoPreview" alt="Selected plant leaf for local disease screening" hidden />
+                <div class="camera-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <div class="camera-stage-meta"><span id="cameraResolution">PHOTO WORKSPACE · 4:3</span><span>FARM VOICE / CROP DOCTOR</span></div>
+              </div>
+              <div class="cd-camera-actions"><button class="button button-dark" id="startCamera" type="button"><svg class="icon"><use href="#i-camera"/></svg> Start camera</button><button class="button button-soft" id="switchCamera" type="button" disabled>Switch</button><button class="button button-soft" id="capturePhoto" type="button" disabled>Capture</button><button class="button button-quiet" id="stopCamera" type="button" disabled>Stop</button></div>
+              <div class="cd-upload-divider"><span>OR UPLOAD A FIELD PHOTO</span></div>
+              <label class="cd-upload-zone" id="fileDrop" for="cropFile"><input id="cropFile" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" /><span class="cd-upload-icon"><svg class="icon"><use href="#i-upload"/></svg></span><span class="cd-upload-copy"><b>Choose a leaf photograph</b><small>JPG, PNG or WEBP · up to 10 MB</small></span><span class="cd-upload-action">Browse</span></label>
+              <div class="cd-photo-footer"><span id="photoStatus">No photograph selected</span><div><button class="text-button" id="downloadPhoto" type="button" disabled><svg class="icon"><use href="#i-download"/></svg> Save image</button><button class="text-button danger-text" id="clearPhoto" type="button" disabled>Clear</button></div></div>
+            </article>
+
+            <aside class="cd-side-column">
+              <article class="surface-card cd-observation-card">
+                <div class="section-eyebrow">02 / FIELD OBSERVATION</div><h3>Tell us what you see</h3>
+                <label class="field-label" for="cropType">Crop type</label>
+                <select id="cropType" class="field-control"><option value="Tomato" selected>Tomato</option><option value="Auto">Auto-detect from image</option><option value="Apple">Apple</option><option value="Blueberry">Blueberry</option><option value="Cherry">Cherry</option><option value="Corn">Corn / maize</option><option value="Grape">Grape</option><option value="Orange">Orange</option><option value="Peach">Peach</option><option value="Bell pepper">Bell pepper</option><option value="Potato">Potato</option><option value="Raspberry">Raspberry</option><option value="Soybean">Soybean</option><option value="Squash">Squash</option><option value="Strawberry">Strawberry</option><option value="Other">Other crop / type it</option></select>
+                <input id="cropTypeCustom" class="field-control" type="text" maxlength="40" placeholder="Type the crop name" aria-label="Other crop name" hidden />
+                <div class="cd-symptom-head"><span class="field-label">Visible symptoms</span><small>Select any that apply</small></div>
+                <div class="cd-symptom-grid">
+                  <label class="cd-symptom"><input class="cd-symptom-input" type="checkbox" value="small_spots"><span>Small dark spots</span></label>
+                  <label class="cd-symptom"><input class="cd-symptom-input" type="checkbox" value="water_soaked"><span>Water-soaked patches</span></label>
+                  <label class="cd-symptom"><input class="cd-symptom-input" type="checkbox" value="rings"><span>Ring-shaped marks</span></label>
+                  <label class="cd-symptom"><input class="cd-symptom-input" type="checkbox" value="yellowing"><span>Yellowing</span></label>
+                  <label class="cd-symptom"><input class="cd-symptom-input" type="checkbox" value="grey_growth"><span>Grey growth underneath</span></label>
+                  <label class="cd-symptom"><input class="cd-symptom-input" type="checkbox" value="pale_stippling"><span>Fine pale speckles</span></label>
+                  <label class="cd-symptom"><input class="cd-symptom-input" type="checkbox" value="webbing"><span>Fine webbing</span></label>
+                  <label class="cd-symptom"><input class="cd-symptom-input" type="checkbox" value="curling"><span>Leaf curling</span></label>
+                  <label class="cd-symptom"><input class="cd-symptom-input" type="checkbox" value="mottling"><span>Green mottling</span></label>
+                  <label class="cd-symptom"><input class="cd-symptom-input" type="checkbox" value="wilting"><span>Wilting / drying</span></label>
+                </div>
+                <label class="field-label" for="cropNotes">Field notes <span class="cd-optional">Optional</span></label>
+                <textarea id="cropNotes" class="field-control textarea-control" rows="3" maxlength="800" placeholder="When did it start? Which leaves are affected? Any recent change in watering?"></textarea>
+                <div class="cd-consent-note"><svg class="icon"><use href="#i-shield"/></svg><span>Your image is processed by the local Farm Voice service. A resized preview and report are saved to this signed-in farm account.</span></div>
+                <button class="button button-lime button-full cd-analyze-button" id="submitCrop" type="button" disabled><svg class="icon"><use href="#i-scan"/></svg> Run leaf assessment <svg class="icon cd-button-arrow"><use href="#i-arrow"/></svg></button>
+                <p class="cd-submit-hint" id="cropSubmitHint">Select a clear tomato-leaf photograph to begin the local assessment.</p>
+              </article>
+              <article class="surface-card cd-context-card">
+                <div class="cd-context-head"><div><span class="section-eyebrow">03 / YOUR FIELD DATA</span><h3>Farm context</h3></div><span class="cd-context-live"><i></i> ACCOUNT DATA</span></div>
+                <div class="cd-context-row"><span class="cd-context-icon weather"><svg class="icon"><use href="#i-cloud"/></svg></span><div><b>Recent weather</b><small id="cropContextWeather">Checking saved weather…</small></div></div>
+                <div class="cd-context-row"><span class="cd-context-icon soil"><svg class="icon"><use href="#i-drop"/></svg></span><div><b>Soil-moisture history</b><small id="cropContextSoil">Checking the last 30 days…</small></div></div>
+                <div class="cd-context-row"><span class="cd-context-icon water"><svg class="icon"><use href="#i-pump"/></svg></span><div><b>Watering history</b><small id="cropContextIrrigation">Checking recent watering cycles…</small></div></div>
+                <div class="cd-context-foot">Weather and irrigation are supporting context only; they do not determine the visual match.</div>
+              </article>
+            </aside>
+          </div>
+
+          <article class="surface-card cd-analysis-card" id="cropAnalysisProgress" hidden aria-live="polite">
+            <div class="cd-analysis-head"><div><span class="section-eyebrow">FIELD ASSESSMENT PIPELINE</span><h3>Building your field assessment</h3><p>Preparing the image, synchronising this farm account’s latest available context, comparing local reference patterns and assembling the report.</p><p class="cd-process-live" id="cropProcessLive" aria-live="polite">Starting local assessment…</p></div><span class="cd-analysis-spinner"></span></div>
+            <div class="cd-process-steps" id="cropProgressSteps"><div data-step="photo"><i>01</i><span>Photo quality check</span><b>Waiting</b></div><div data-step="context"><i>02</i><span>Farm context sync</span><b>Waiting</b></div><div data-step="model"><i>03</i><span>Local model screening</span><b>Waiting</b></div><div data-step="report"><i>04</i><span>Report assembly</span><b>Waiting</b></div></div>
+          </article>
+
+          <section class="cd-results-section" aria-labelledby="cropResultHeading">
+            <div class="cd-section-heading"><div><span class="section-eyebrow">04 / ASSESSMENT REPORT</span><h2 id="cropResultHeading">Your leaf assessment</h2><p>Visual matches, possible causes and practical next steps.</p></div><span class="cd-report-note"><svg class="icon"><use href="#i-shield"/></svg> Decision support</span></div>
+            <div class="analysis-result surface-card" id="cropResult" aria-live="polite"><div class="result-symbol"><svg class="icon"><use href="#i-scan"/></svg></div><div><span class="section-eyebrow">CROP ASSESSMENT</span><h3>No assessment yet</h3><p>Select a tomato leaf photograph and submit it for comparison with the reference library. Your saved weather, soil and watering history will be reviewed separately.</p></div><span class="result-state">READY</span></div>
+          </section>
+          <section class="cd-history-section">
+            <div class="cd-section-heading"><div><span class="section-eyebrow">YOUR FARM RECORD</span><h2>Recent crop assessments</h2><p>Reports are kept with the currently signed-in farm account.</p></div><span class="cd-library-badge" id="cropHistoryCount">0 reports</span></div>
+            <div class="cd-history-list" id="cropDiagnosisHistory"><div class="cd-history-empty"><span><svg class="icon"><use href="#i-book"/></svg></span><b>No crop assessments saved</b><p>Your completed leaf assessments will appear here.</p></div></div>
+          </section>
+
+          <div class="notice notice-quiet cd-disclaimer"><svg class="icon"><use href="#i-warning"/></svg><p>Crop Doctor is an offline screening aid. When installed, its MobileNetV2 classifier covers 38 PlantVillage classes across 14 crops; the optional synthetic tomato comparator is only a fallback. Model scores are not verified field accuracy, and uncertain or unsupported cases must not be treated as diagnoses. Confirm important decisions with your local KVK, PAU or qualified plant-health professional. Do not apply pesticides solely from this report; follow local product labels and expert guidance.</p></div>
+        </section>
+
+        <!-- FARM ASSISTANT -->
+        <section class="page" id="page-assistant" aria-labelledby="assistantTitle">
+          <div class="page-intro"><div><div class="eyebrow"><span class="eyebrow-mark"></span> AGRICULTURAL KNOWLEDGE</div><h1 id="assistantTitle">Ask better. <em>Grow better.</em></h1><p class="page-subtitle">A local field guide for practical crop care, soil health and irrigation questions, with available farm readings used as context.</p></div><span class="feature-availability" id="assistantAvailability">LOCAL FIELD GUIDE · 50 TOPICS</span></div>
+          <div class="assistant-workspace">
+            <article class="surface-card assistant-main"><div class="assistant-header"><div class="assistant-avatar"><svg class="icon"><use href="#i-spark"/></svg></div><div><b>Farm Voice Field Assistant</b><small id="assistantStatus"><i></i> Local topic guide ready · no network required</small></div><span class="assistant-security"><svg class="icon"><use href="#i-shield"/></svg> OFFLINE GUIDE</span></div><div class="chat-messages" id="chatMessages" aria-live="polite"><div class="assistant-welcome"><div class="welcome-spark"><svg class="icon"><use href="#i-spark"/></svg></div><span class="section-eyebrow">YOUR FARM KNOWLEDGE DESK</span><h3>What would you like to understand?</h3><p>Ask a question about visible symptoms, tomato leaf conditions, soil health, watering or your Farm Voice ESP32 controller. The local guide covers 50 common topics and uses live readings only when they are available.</p><div class="prompt-grid"><button class="prompt-chip" data-prompt="What should I check before changing my irrigation schedule?">Review my irrigation schedule <svg class="icon"><use href="#i-arrow"/></svg></button><button class="prompt-chip" data-prompt="What are common causes of yellowing leaves in tomato plants?">Why are leaves turning yellow? <svg class="icon"><use href="#i-arrow"/></svg></button><button class="prompt-chip" data-prompt="How can I improve soil structure and organic matter?">Improve soil structure <svg class="icon"><use href="#i-arrow"/></svg></button><button class="prompt-chip" data-prompt="How do I calibrate the soil moisture sensor?">Calibrate my soil sensor <svg class="icon"><use href="#i-arrow"/></svg></button><button class="prompt-chip" data-prompt="Explain the 30% and 80% automatic watering thresholds.">Explain AUTO thresholds <svg class="icon"><use href="#i-arrow"/></svg></button><button class="prompt-chip" data-prompt="What are the signs of early blight on tomato leaves?">Check early blight signs <svg class="icon"><use href="#i-arrow"/></svg></button></div></div></div><form class="chat-composer" id="chatForm"><textarea id="chatInput" rows="1" placeholder="Ask a farming question..." aria-label="Your farming question"></textarea><button class="send-button" id="sendChat" type="submit" aria-label="Send question"><svg class="icon"><use href="#i-arrow"/></svg></button></form><div class="chat-disclaimer">Responses come from a locally bundled 50-topic field guide, not a live generative AI service. Guidance is general; verify diagnosis, nutrient plans and crop-protection decisions with local agricultural experts.</div></article>
+            <aside class="assistant-side"><article class="surface-card context-card"><span class="section-eyebrow">FIELD CONTEXT</span><h3>Current sensor snapshot</h3><div class="context-row"><span>Soil moisture</span><b id="contextSoil">—</b></div><div class="context-row"><span>Air temperature</span><b id="contextTemp">—</b></div><div class="context-row"><span>Air humidity</span><b id="contextHumidity">—</b></div><div class="context-note">Only fresh, valid ESP32 readings are displayed. Missing measurements are not estimated.</div></article><article class="assistant-tip"><span>FIELD NOTE / 01</span><b>Observe before you intervene.</b><p>Record crop symptoms, recent weather, irrigation and visible changes before making a treatment decision.</p></article><article class="surface-card assistant-topics-card"><span class="section-eyebrow">GUIDE COVERAGE</span><h3>50 supported topics</h3><p>Leaf diseases · insect pests · wilt and root problems · nutrient symptoms · seedlings · soil health · compost · salinity · irrigation · sensor calibration · ESP32 thresholds · safe crop protection.</p></article></aside>
+          </div>
+        </section>
+
+        <!-- IRRIGATION -->
+        <section class="page" id="page-irrigation" aria-labelledby="irrigationTitle">
+          <div class="page-intro"><div><div class="eyebrow"><span class="eyebrow-mark"></span> WATER MANAGEMENT</div><h1>Water with <em>intention.</em></h1><p class="page-subtitle">The ESP32 runs irrigation locally. The website is an optional dashboard for live telemetry and remote controls.</p></div><span class="irrigation-safety-tag"><svg class="icon"><use href="#i-wifi"/></svg> STANDALONE ESP32</span></div>
+          <div class="irrigation-layout">
+            <div class="irrigation-main-column">
+              <article class="pump-control-card"><div class="pump-card-top"><div><span class="section-eyebrow">PUMP CONTROL</span><h3>Water delivery</h3></div><span class="pump-live-status" id="pumpLiveStatus"><i></i> STATE UNKNOWN</span></div><div class="pump-visual-row"><div class="pump-visual" id="pumpVisual"><div class="pump-ripple ripple-one"></div><div class="pump-ripple ripple-two"></div><svg class="icon"><use href="#i-pump"/></svg><span class="pump-visual-led"></span></div><div class="pump-state-copy"><span>ESP32 DRIVER OUTPUT</span><strong id="pumpStateLarge">UNKNOWN</strong><small id="pumpStateDetail">No recent pump output state received from the controller.</small></div></div><div class="pump-actions"><button class="button button-lime" id="pumpOn"><span class="button-led"></span> Manual ON</button><button class="button button-outline-light" id="pumpOff">Manual OFF</button></div><div class="pump-command-note" id="pumpCommandNote">Manual ON or OFF overrides AUTO for exactly 10 seconds. AUTO then resumes automatically on the ESP32, even when the website is disconnected. Manual OFF is temporary; if soil is at/below the start threshold after the override, AUTO turns the pump ON. Actual water flow is not verified without a flow/current sensor.</div></article>
+              <article class="surface-card irrigation-settings"><div class="card-heading"><div><span class="section-eyebrow">IRRIGATION POLICY</span><h3>Automation settings</h3></div><span class="policy-icon"><svg class="icon"><use href="#i-drop"/></svg></span></div>
+                <div class="controller-live-grid" aria-live="polite">
+                  <div><span>CONTROLLER MODE</span><b id="controllerModeText">WAITING FOR ESP32</b></div>
+                  <div><span>LOCAL OPERATION</span><b id="controllerLocalText">ESP32 STANDALONE</b><small>No cloud/server dependency</small></div>
+                  <div><span>AUTO STATUS</span><b id="controllerAutoReason">WAITING FOR LIVE TELEMETRY</b><small>Decision uses soil moisture percentage only.</small></div>
+                  <div><span>SOIL REFERENCE</span><b id="controllerCalibrationText">DEFAULT SCALE</b><small id="controllerCalibrationDetail">Custom CAL DRY / CAL WET not captured yet</small></div>
+                </div><div class="automation-row"><div><b>Automatic irrigation</b><p>Start watering at the dry threshold and stop at the wet threshold.</p></div><label class="switch-control"><input type="checkbox" id="autoMode" checked /><span></span></label></div><div class="settings-divider"></div><div class="range-setting"><div class="range-heading"><label for="threshold">Start watering at or below</label><strong id="thresholdValue">30%</strong></div><input type="range" min="5" max="90" step="1" id="threshold" value="30" /><div class="range-ends"><span>5% · Drier</span><span>90% · Wetter</span></div></div><div class="range-setting"><div class="range-heading"><label for="stopThreshold">Stop watering at or above</label><strong id="stopThresholdValue">80%</strong></div><input type="range" min="10" max="100" step="1" id="stopThreshold" value="80" /><div class="range-ends"><span>10% · Drier</span><span>100% · Wetter</span></div></div><div class="auto-warning"><svg class="icon"><use href="#i-info"/></svg><p>The ESP32 evaluates soil percentage locally. It does not need this website, a PC or internet to run AUTO. At or below 30% it starts the pump; at or above 80% it stops. Between those values it retains the current automatic pump state. If the soil input becomes invalid, an automatic pump run is switched OFF until a valid reading returns.</p></div><button class="button button-dark" id="saveIrrigation">Save irrigation policy <svg class="icon"><use href="#i-arrow"/></svg></button><p class="save-feedback" id="settingsFeedback" aria-live="polite">No settings saved during this session.</p></article>
+            </div>
+            <aside class="irrigation-side-column">
+              <article class="surface-card authorization-card">
+                <span class="section-eyebrow">WEBSITE CONTROL</span>
+                <h3>Simple local pump control</h3>
+                <p>The ESP32 is the controller. It runs AUTO and accepts local manual commands even when the website is closed. When the website is connected by USB or Windows Bluetooth COM, it receives live telemetry and can send pump/mode commands.</p>
+                <div class="interlock-list">
+                  <span><svg class="icon"><use href="#i-check"/></svg> ESP32 AUTO works without website or internet</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg> Manual control from BOOT button or USB/Bluetooth commands</span>
+                  <span><svg class="icon"><use href="#i-check"/></svg> Website is optional for telemetry and remote control</span>
+                </div>
+                <small>For the website, run the local Windows COM companion. It is only a communications bridge; irrigation decisions remain on the ESP32. Closing the companion does not switch the pump OFF.</small>
+              </article>
+              <article class="surface-card interlock-card">
+                <div class="interlock-icon"><svg class="icon"><use href="#i-shield"/></svg></div>
+                <span class="section-eyebrow">LOCAL CONTROL</span>
+                <h3>Control stays on the ESP32.</h3>
+                <p>The ESP32 starts with the pump output OFF, then starts AUTO locally after the first valid soil sample if moisture is at or below 30%. It stops at or above 80%. DHT values do not affect irrigation. This basic build has no software emergency stop or run-time cut-off; install a physical pump power switch and correctly rated fuse.</p>
+                <div class="interlock-list"><span><svg class="icon"><use href="#i-check"/></svg> AUTO defaults ON and is stored locally</span><span><svg class="icon"><use href="#i-check"/></svg> BOOT short press gives a 10-second manual override</span><span><svg class="icon"><use href="#i-check"/></svg> BOOT long press returns to AUTO</span></div>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <!-- FARM RECORDS: CROP HISTORY / IRRIGATION HISTORY / WATERING CYCLES / SENSOR LOG -->
+        <section class="page" id="page-history" aria-labelledby="historyTitle">
+          <div class="page-intro records-page-intro">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-mark"></span> FARM MEMORY · FIELD RECORDS</div>
+              <h1 id="historyTitle">A living record <em>of your field.</em></h1>
+              <p class="page-subtitle">Keep crop observations, irrigation events, completed watering runs and sensor readings together. Records are stored in this browser on this device.</p>
+            </div>
+            <button class="button button-dark" id="exportRecords" type="button"><svg class="icon"><use href="#i-download"/></svg> Export farm records</button>
+          </div>
+
+          <div class="records-topline">
+            <div class="records-local-badge"><i></i> LOCAL RECORDS · NO CLOUD REQUIRED</div>
+            <span id="recordsLastSaved">No local records saved yet</span>
+          </div>
+
+          <div class="records-tabs" role="tablist" aria-label="Farm record sections">
+            <button class="records-tab active" id="recordsTabCrops" type="button" role="tab" aria-selected="true" aria-controls="recordsPanelCrops" data-record-tab="crops"><svg class="icon"><use href="#i-leaf"/></svg><span>Crop History</span></button>
+            <button class="records-tab" id="recordsTabIrrigation" type="button" role="tab" aria-selected="false" aria-controls="recordsPanelIrrigation" data-record-tab="irrigation"><svg class="icon"><use href="#i-drop"/></svg><span>Irrigation History</span></button>
+            <button class="records-tab" id="recordsTabCycles" type="button" role="tab" aria-selected="false" aria-controls="recordsPanelCycles" data-record-tab="cycles"><svg class="icon"><use href="#i-clock"/></svg><span>Watering Cycle</span></button>
+            <button class="records-tab" id="recordsTabSensors" type="button" role="tab" aria-selected="false" aria-controls="recordsPanelSensors" data-record-tab="sensors"><svg class="icon"><use href="#i-wave"/></svg><span>Sensor Log</span></button>
+          </div>
+
+          <section class="records-panel active" id="recordsPanelCrops" role="tabpanel" aria-labelledby="recordsTabCrops" data-record-panel="crops">
+            <div class="records-panel-heading">
+              <div><span class="section-eyebrow">01 / CROP JOURNAL</span><h2>Crop history</h2><p>Record what is planted, where it is growing and how the crop is progressing. Crop Doctor assessments are saved separately in your account history.</p></div>
+              <div class="records-panel-count"><b id="cropRecordCount">0</b><span>crop records</span></div>
+            </div>
+            <div class="records-crop-layout">
+              <article class="surface-card records-form-card">
+                <div class="card-heading"><div><span class="section-eyebrow">NEW FIELD ENTRY</span><h3>Add a crop record</h3></div><span class="records-form-index">C / 01</span></div>
+                <form id="cropRecordForm" class="records-form">
+                  <div class="records-field-grid">
+                    <label class="records-field records-field-wide">Crop name <span>*</span><input id="cropName" name="cropName" type="text" maxlength="60" placeholder="e.g. Tomato" required /></label>
+                    <label class="records-field">Variety<input id="cropVariety" name="cropVariety" type="text" maxlength="60" placeholder="e.g. Roma" /></label>
+                    <label class="records-field">Field / plot <span>*</span><input id="cropField" name="cropField" type="text" maxlength="60" placeholder="e.g. North Plot" required /></label>
+                    <label class="records-field">Planting date<input id="cropPlantingDate" name="cropPlantingDate" type="date" /></label>
+                    <label class="records-field">Area<input id="cropArea" name="cropArea" type="number" min="0" max="100000" step="0.01" placeholder="e.g. 0.5" /></label>
+                    <label class="records-field">Area unit<select id="cropAreaUnit" name="cropAreaUnit"><option value="acre">Acres</option><option value="hectare">Hectares</option><option value="sqft">Square feet</option><option value="sqm">Square metres</option></select></label>
+                    <label class="records-field records-field-wide">Growth stage<select id="cropStage" name="cropStage"><option value="Not specified">Select growth stage</option><option value="Land preparation">Land preparation</option><option value="Sowing / transplanting">Sowing / transplanting</option><option value="Germination">Germination</option><option value="Vegetative growth">Vegetative growth</option><option value="Flowering">Flowering</option><option value="Fruit / grain development">Fruit / grain development</option><option value="Maturity">Maturity</option><option value="Harvested">Harvested</option></select></label>
+                    <label class="records-field records-field-wide">Field notes<textarea id="recordCropNotes" name="cropNotes" rows="3" maxlength="1000" placeholder="Observations, field work, visible changes or reminders…"></textarea></label>
+                  </div>
+                  <div class="records-form-footer"><span>Saved to this farm account.</span><button class="button button-lime" type="submit"><svg class="icon"><use href="#i-check"/></svg> Save crop record</button></div>
+                </form>
+              </article>
+              <article class="surface-card records-crop-note-card">
+                <span class="section-eyebrow">FIELD JOURNAL GUIDE</span><h3>Build a useful crop timeline.</h3>
+                <p>Use one entry for each crop and plot. Add another entry when you need to record a new stage or important field change.</p>
+                <div class="records-guide-steps"><div><b>01</b><span><strong>Identify the crop</strong><small>Name, variety and plot</small></span></div><div><b>02</b><span><strong>Set the timeline</strong><small>Planting date and growth stage</small></span></div><div><b>03</b><span><strong>Record observations</strong><small>Notes you can refer back to</small></span></div></div>
+                <div class="records-note"><svg class="icon"><use href="#i-info"/></svg><span>Crop Doctor assessment reports are saved to this farm account and can be reviewed from the Crop Doctor history.</span></div>
+              </article>
+            </div>
+            <article class="surface-card table-card records-table-card">
+              <div class="card-heading"><div><span class="section-eyebrow">YOUR FIELD ARCHIVE</span><h3>Saved crop records</h3></div><span class="history-note">Newest entries first</span></div>
+              <div class="table-scroll"><table><thead><tr><th>CROP</th><th>VARIETY</th><th>FIELD / PLOT</th><th>PLANTED</th><th>GROWTH STAGE</th><th>AREA</th><th>NOTES</th><th></th></tr></thead><tbody id="cropHistoryTable"><tr><td colspan="8" class="table-empty">No crop entries yet. Add your first field record above.</td></tr></tbody></table></div>
+            </article>
+          </section>
+
+          <section class="records-panel" id="recordsPanelIrrigation" role="tabpanel" aria-labelledby="recordsTabIrrigation" data-record-panel="irrigation" hidden>
+            <div class="records-panel-heading">
+              <div><span class="section-eyebrow">02 / WATER MANAGEMENT</span><h2>Irrigation history</h2><p>A chronological record of pump starts, pump stops and mode changes observed by Farm Voice.</p></div>
+              <div class="records-panel-count"><b id="irrigationEventCount">0</b><span>events captured</span></div>
+            </div>
+            <div class="records-metric-grid records-metric-grid-four">
+              <article class="records-metric"><span>PUMP STARTS</span><b id="irrStartsMetric">0</b><small>Observed ON transitions</small></article>
+              <article class="records-metric"><span>AUTO STARTS</span><b id="irrAutoMetric">0</b><small>Controller-reported automatic</small></article>
+              <article class="records-metric"><span>MANUAL STARTS</span><b id="irrManualMetric">0</b><small>Manual override activity</small></article>
+              <article class="records-metric"><span>PUMP RUN TIME</span><b id="irrRuntimeMetric">0m</b><small>Completed observed cycles</small></article>
+            </div>
+            <article class="surface-card records-explainer"><div class="records-explainer-icon"><svg class="icon"><use href="#i-wave"/></svg></div><div><b>How this history is collected</b><p>Events are saved when the website receives ESP32 telemetry. Irrigation remains autonomous while the website is disconnected, but pump transitions that happen entirely offline cannot be reconstructed by the browser. The event timestamp is the first received telemetry packet that shows the change.</p></div></article>
+            <article class="surface-card table-card records-table-card">
+              <div class="card-heading"><div><span class="section-eyebrow">PUMP EVENT LOG</span><h3>Recent irrigation events</h3></div><button class="text-button" id="clearIrrigationHistory" type="button">Clear local events</button></div>
+              <div class="table-scroll"><table><thead><tr><th>EVENT</th><th>TIME OBSERVED</th><th>MODE</th><th>SOIL</th><th>DETAIL</th></tr></thead><tbody id="irrigationHistoryTable"><tr><td colspan="5" class="table-empty">No pump events captured yet. Connect the website to the ESP32 to begin recording.</td></tr></tbody></table></div>
+            </article>
+          </section>
+
+          <section class="records-panel" id="recordsPanelCycles" role="tabpanel" aria-labelledby="recordsTabCycles" data-record-panel="cycles" hidden>
+            <div class="records-panel-heading">
+              <div><span class="section-eyebrow">03 / WATERING PERFORMANCE</span><h2>Watering cycle</h2><p>Each continuous pump run is tracked as one cycle, from the observed start to the observed stop.</p></div>
+              <div class="records-panel-count"><b id="cycleCountHeading">0</b><span>completed cycles</span></div>
+            </div>
+            <article class="surface-card active-cycle-card" id="activeCycleCard">
+              <div class="active-cycle-top"><div><span class="section-eyebrow">LIVE CYCLE MONITOR</span><h3 id="activeCycleTitle">No active watering cycle</h3></div><span class="cycle-status-pill" id="activeCycleStatus">PUMP OFF</span></div>
+              <div class="active-cycle-grid">
+                <div><span>RUN DURATION</span><b id="activeCycleDuration">—</b></div>
+                <div><span>STARTED</span><b id="activeCycleStarted">—</b></div>
+                <div><span>SOIL AT START</span><b id="activeCycleSoil">—</b></div>
+                <div><span>CONTROL SOURCE</span><b id="activeCycleMode">—</b></div>
+              </div>
+              <p id="activeCycleNote">The next observed pump ON transition will open a watering cycle.</p>
+            </article>
+            <div class="records-metric-grid">
+              <article class="records-metric"><span>COMPLETED CYCLES</span><b id="completedCycleMetric">0</b><small>Recorded pump runs</small></article>
+              <article class="records-metric"><span>TOTAL PUMP TIME</span><b id="totalCycleTimeMetric">0m</b><small>Sum of completed cycles</small></article>
+              <article class="records-metric"><span>AVERAGE CYCLE</span><b id="averageCycleMetric">—</b><small>Completed cycle duration</small></article>
+            </div>
+            <article class="surface-card table-card records-table-card">
+              <div class="card-heading"><div><span class="section-eyebrow">WATERING TIMELINE</span><h3>Completed watering cycles</h3></div><span class="history-note">Continuous pump ON periods</span></div>
+              <div class="table-scroll"><table><thead><tr><th>#</th><th>START</th><th>END</th><th>DURATION</th><th>START SOIL</th><th>END SOIL</th><th>CONTROL</th><th>NOTES</th></tr></thead><tbody id="wateringCycleTable"><tr><td colspan="8" class="table-empty">No completed watering cycles yet.</td></tr></tbody></table></div>
+            </article>
+          </section>
+
+          <section class="records-panel" id="recordsPanelSensors" role="tabpanel" aria-labelledby="recordsTabSensors" data-record-panel="sensors" hidden>
+            <div class="records-panel-heading"><div><span class="section-eyebrow">04 / ENVIRONMENTAL TELEMETRY</span><h2>Sensor log</h2><p>Soil moisture percentage, air temperature and humidity values received from your field node.</p></div><div class="records-panel-count"><b id="historyTotal">0</b><span>sensor samples</span></div></div>
+            <div class="history-summary-grid"><article class="history-summary"><span>STORED SENSOR RECORDS</span><b id="historyTotalMirror">0</b><small>Records available in this view</small></article><article class="history-summary"><span>LAST RECEIVED</span><b id="historyLast">—</b><small>Latest received timestamp</small></article><article class="history-summary"><span>DATA SOURCE</span><b id="historySource">Not connected</b><small>Account workspace / sensor connection</small></article></div>
+            <article class="surface-card table-card records-table-card"><div class="card-heading"><div><span class="section-eyebrow">TELEMETRY LOG</span><h3>Sensor readings</h3></div><button class="text-button" id="reloadHistory"><svg class="icon"><use href="#i-refresh"/></svg> Refresh</button></div><div class="table-scroll"><table><thead><tr><th>TIMESTAMP</th><th>SOIL</th><th>TEMP</th><th>HUMIDITY</th><th>STATUS</th></tr></thead><tbody id="sensorHistory"><tr><td colspan="5" class="table-empty">No records loaded yet.</td></tr></tbody></table></div></article>
+          </section>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="page" id="page-about" aria-labelledby="aboutTitle">
+          <div class="about-cover"><div class="about-cover-copy"><span>THE FARM VOICE PROJECT</span><h1 id="aboutTitle">Technology that <em>respects the field.</em></h1><p>An integrated agriculture platform connecting environmental monitoring, irrigation, crop observations and practical field guidance.</p></div><div class="about-edition">PLATFORM / 01</div></div>
+          <div class="about-feature-grid"><article class="surface-card"><span class="about-number">01</span><div class="about-feature-icon"><svg class="icon"><use href="#i-wave"/></svg></div><h3>Environmental monitoring</h3><p>ESP32 telemetry from a capacitive soil moisture sensor and DHT22 air temperature and humidity module.</p><span class="about-status" id="aboutIoTStatus">DEVICE NOT CONNECTED</span></article><article class="surface-card"><span class="about-number">02</span><div class="about-feature-icon"><svg class="icon"><use href="#i-drop"/></svg></div><h3>Smart irrigation</h3><p>Manual pump commands and configurable irrigation settings, with 30% start / 80% stop control executed locally by the ESP32.</p><span class="about-status">ESP32 LOCAL CONTROL</span></article><article class="surface-card"><span class="about-number">03</span><div class="about-feature-icon"><svg class="icon"><use href="#i-scan"/></svg></div><h3>Crop inspection</h3><p>Use your phone or computer camera to capture plant photographs for local tomato-leaf reference comparison.</p><span class="about-status">CAMERA CAPTURE AVAILABLE</span></article><article class="surface-card"><span class="about-number">04</span><div class="about-feature-icon"><svg class="icon"><use href="#i-spark"/></svg></div><h3>Local farm guidance</h3><p>The Farm Assistant uses a bundled 50-topic local guide. Crop Doctor can run the optional local 38-class MobileNetV2 model, with a tomato-only visual-reference fallback.</p><span class="about-status pending">LOCAL GUIDE ACTIVE</span></article></div>
+          <article class="surface-card architecture-card"><div><span class="section-eyebrow">SYSTEM ARCHITECTURE</span><h3>One platform. Connected layers.</h3><p>Local irrigation does not depend on a cloud backend. The ESP32 executes automatic and manual control; the website is an optional monitor and command interface over USB or Bluetooth serial.</p></div><div class="architecture-flow"><div><span>01</span><b>Field hardware</b><small>ESP32 · Sensors · Pump driver</small></div><i>↔</i><div><span>02</span><b>Optional local serial link</b><small>USB / Bluetooth COM · Telemetry</small></div><i>↔</i><div><span>03</span><b>Farm Voice website</b><small>Monitoring · Commands · Reports</small></div></div></article>
+          <div class="about-footer"><span>FARM VOICE · FIELD INTELLIGENCE</span><span>BUILT FOR CLEARER FARM DECISIONS</span></div>
+        </section>
+      </div>
+      <footer class="app-footer"><span>FARM VOICE <i>·</i> FIELD INTELLIGENCE</span><span id="footerConnection">Waiting for ESP32 hardware connection</span></footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" id="mobileMainNav" aria-label="Mobile navigation">
+    <button class="mobile-nav-item active" data-page="overview"><svg class="icon"><use href="#i-grid"/></svg><span>Home</span></button>
+    <button class="mobile-nav-item" data-page="monitoring"><svg class="icon"><use href="#i-wave"/></svg><span>Live</span></button>
+    <button class="mobile-nav-item scan-nav" data-page="crop"><svg class="icon"><use href="#i-scan"/></svg><span>Scan</span></button>
+    <button class="mobile-nav-item" data-page="irrigation"><svg class="icon"><use href="#i-drop"/></svg><span>Water</span></button>
+    <button class="mobile-nav-item" id="mobileMore"><svg class="icon"><use href="#i-more"/></svg><span>More</span></button>
+  </nav>
+
+  <dialog class="connection-dialog" id="connectionDialog">
+    <form method="dialog" class="dialog-dismiss"><button aria-label="Close configuration">×</button></form>
+    <div class="dialog-mark"><svg class="icon"><use href="#i-wifi"/></svg></div>
+    <span class="section-eyebrow">BACKEND CONNECTION</span><h2>Connect your field API.</h2><p>Enter the public base URL of your deployed Farm Voice Flask backend. This URL is not a secret.</p>
+    <label class="field-label" for="apiBaseInput">Flask API base URL</label><input id="apiBaseInput" class="field-control" type="url" placeholder="https://your-farmvoice-api.onrender.com" autocomplete="url" />
+    <div class="dialog-actions"><button class="button button-soft" id="clearApiUrl" type="button">Clear URL</button><button class="button button-dark" id="saveApiUrl" type="button">Save & test connection</button></div>
+    <small>Device API keys and other service secrets belong only in backend environment variables.</small>
+  </dialog>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <dialog class="account-dialog" id="authProfileDialog" aria-labelledby="profileDialogTitle">
+    <form class="account-dialog-inner" id="profileEditForm">
+      <div class="account-dialog-head"><span class="auth-panel-kicker">ACCOUNT SETTINGS</span><h2 id="profileDialogTitle">Your farm profile</h2><p>Manage the details connected to your workspace.</p></div>
+      <div class="account-id-line">ACCOUNT USER ID <strong id="editProfileUserId">FV-XXXXXXXX</strong></div>
+      <div class="auth-field-grid"><div class="auth-field"><label for="editProfileName">Full name</label><input id="editProfileName" minlength="2" maxlength="80" required /></div><div class="auth-field"><label for="editProfileFarm">Farm / organisation</label><input id="editProfileFarm" minlength="2" maxlength="100" required /></div></div>
+      <div class="auth-field"><label for="editProfileEmail">Email address</label><input id="editProfileEmail" type="email" required /></div>
+      <div class="auth-field-grid"><div class="auth-field"><label for="editProfileRole">Role</label><select id="editProfileRole"><option>Farm Owner</option><option>Farm Manager</option><option>Farm Authority</option><option>Field Supervisor</option></select></div><div class="auth-field"><label for="editProfileRegion">Farm location</label><input id="editProfileRegion" maxlength="120" placeholder="District / region" /></div></div>
+      <p class="account-dialog-feedback" id="profileEditFeedback" role="status"></p>
+      <div class="account-dialog-actions"><button class="account-secondary" id="closeProfileDialog" type="button">Cancel</button><button class="auth-submit" id="saveProfileButton" type="submit">Save profile <span>→</span></button></div>
+    </form>
+  </dialog>
+  <dialog class="account-dialog account-dialog-compact" id="authPasswordDialog" aria-labelledby="passwordDialogTitle">
+    <form class="account-dialog-inner" id="passwordChangeForm">
+      <div class="account-dialog-head"><span class="auth-panel-kicker">SECURITY</span><h2 id="passwordDialogTitle">Change password</h2><p>Choose a new password for your farm account.</p></div>
+      <div class="auth-field"><label for="currentPassword">Current password</label><input id="currentPassword" type="password" autocomplete="current-password" required /></div>
+      <div class="auth-field"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required /></div>
+      <div class="auth-field"><label for="confirmNewPassword">Confirm new password</label><input id="confirmNewPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required /></div>
+      <p class="account-dialog-feedback" id="passwordChangeFeedback" role="status"></p>
+      <div class="account-dialog-actions"><button class="account-secondary" id="closePasswordDialog" type="button">Cancel</button><button class="auth-submit" id="savePasswordButton" type="submit">Update password <span>→</span></button></div>
+    </form>
+  </dialog>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="auth.js" defer></script>
+  <script src="weather.js" defer></script>
+  <script src="farm-assistant.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="crop-doctor.js" defer></script>
+</body>
+</html>

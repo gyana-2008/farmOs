@@ -1,0 +1,21 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+*.sqlite3
+.venv/
+venv/
+node_modules/
+dist/
+.DS_Store
+
+# Local Farm Voice runtime files
+.farmvoice_local_auth.json
+.farmvoice_local_auth.tmp
+
+# Local account database and sessions
+/data/
+.venv-crop-ai/
+model-cache/
+*.lock

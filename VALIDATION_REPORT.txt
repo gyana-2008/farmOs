@@ -1,0 +1,33 @@
+FARM VOICE — FINAL CROP DOCTOR MODEL RELEASE VALIDATION
+Generated: 2026-12-04
+
+Automated checks in this packaging environment:
+- Python source compilation: local_hardware.py, backend/app.py, crop_doctor_engine.py, crop_mobilenet.py, install_crop_ai_model.py.
+- JavaScript syntax: auth.js, app.js, weather.js, crop-doctor.js, farm-assistant.js.
+- CSS parser check for all frontend stylesheets.
+- HTML IDs and referenced local assets.
+- 20 bundled tomato fallback WebP files and disease guide JSON.
+- Deterministic fallback: every exact bundled illustration ranks its own class first.
+- Healthy-reference fixture produces qualified healthy-appearance language.
+- Unsupported custom crop does not receive a tomato diagnosis.
+- 50 Farm Assistant topic-query fixtures, including disease, pest, nutrient, soil, irrigation, sensor and safe-use topics.
+- Local account DB migration into the per-user persistent data directory, tested with a temporary test DB; no real account database is included in this ZIP.
+- Session persistence flags and salted PBKDF2 password hashing are present.
+- ESP32 pin assignments, 30%/80% thresholds and 10-second manual override remain unchanged.
+- ZIP integrity check.
+
+Model integration design:
+- Primary model: neghani/plantvillage-mobilenetv2 revision v1.1.
+- Runtime is optional and installed on the user's Windows PC using Install_Crop_AI_Model.bat.
+- The installer downloads CPU PyTorch, Transformers and the model's safetensors, processor and PlantDoc calibration metadata.
+- The normal Farm Voice launcher does not install the ML runtime.
+- Photos are submitted to the local 127.0.0.1 service and inference runs locally; no Google/Lens upload or external inference API is called.
+- Stage-2 temperature scaling is loaded from the publisher's calibration.json; the installer and runtime require this file rather than silently falling back to an uncalibrated setting.
+- Scores below 0.50 are returned as uncertain. Crop mismatch and unsupported custom crop are not forced into a diagnosis. Basic brightness/contrast/edge-detail hints are added to reports but do not alter model scores.
+
+Not performed here:
+- The pinned Hugging Face weights are not included in this ZIP and were not downloaded in this isolated validation environment. A live Transformers inference test must be run after the user runs Install_Crop_AI_Model.bat.
+- No real camera-photo benchmark was performed. The upstream model's reported field-style results are not a promise of local camera accuracy.
+- Browser camera permission and physical ESP32/pump operation require testing on the user's Windows PC/hardware.
+
+VALIDATION STATUS: STATIC + FALLBACK + STORAGE CHECKS PASS. LIVE MODEL INFERENCE AND HARDWARE TESTS REQUIRE USER-PC INSTALLATION.

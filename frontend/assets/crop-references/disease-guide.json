@@ -1,0 +1,271 @@
+{
+  "title": "Farm Voice local tomato-leaf reference catalogue",
+  "scope": "Tomato leaves only",
+  "reference_note": "Synthetic Farm Voice illustrations for local visual comparison. Not authenticated field photographs or a validated diagnostic dataset.",
+  "classes": [
+    {
+      "id": "bacterial_spot",
+      "name": "Bacterial spot",
+      "kind": "Bacterial disease",
+      "reference_file": "bacterial_spot-01.webp",
+      "mirrored_view": "bacterial_spot-02.webp",
+      "cause": "Bacterial spot is caused by Xanthomonas bacteria. It can arrive on infected seed or transplants and spread through splashing water, handling wet plants and contaminated tools.",
+      "visual_pattern": "Small, dark, angular or water-soaked spots; spots may merge and leaves may yellow or drop.",
+      "precautions": [
+        "Avoid overhead irrigation and handling plants while foliage is wet.",
+        "Disinfect pruning tools between affected plants and avoid working through wet rows.",
+        "Remove heavily affected leaves and dispose of infected plant material away from the crop."
+      ],
+      "prevention": [
+        "Use clean seed and healthy transplants.",
+        "Keep plants spaced for airflow and use mulch to reduce soil splash.",
+        "Rotate away from tomato and pepper hosts where practical."
+      ],
+      "urgency_note": "Monitor spread closely; bacterial spot can move quickly during wet weather.",
+      "extension_sources": [
+        {
+          "label": "Clemson Extension · Tomato diseases and disorders",
+          "url": "https://hgic.clemson.edu/factsheet/tomato-diseases-disorders/"
+        }
+      ]
+    },
+    {
+      "id": "early_blight",
+      "name": "Early blight",
+      "kind": "Fungal disease",
+      "reference_file": "early_blight-01.webp",
+      "mirrored_view": "early_blight-02.webp",
+      "cause": "Early blight is commonly associated with the fungus Alternaria solani. It survives in infected crop debris and spores can move with wind and splashing rain.",
+      "visual_pattern": "Larger brown lesions with concentric, target-like rings, often beginning on older lower leaves with surrounding yellowing.",
+      "precautions": [
+        "Remove badly affected lower leaves without working through wet foliage.",
+        "Keep foliage dry: water at the soil line and avoid overhead watering.",
+        "Mulch to reduce soil splash and keep fallen plant debris out of the bed."
+      ],
+      "prevention": [
+        "Rotate crops and remove volunteer tomato plants and infected residue.",
+        "Maintain spacing and support vigorous, balanced plant growth.",
+        "Use resistant or tolerant varieties when available."
+      ],
+      "urgency_note": "Check whether the characteristic ring pattern is present before choosing a treatment.",
+      "extension_sources": [
+        {
+          "label": "University of Maryland Extension · Early blight",
+          "url": "https://extension.umd.edu/resource/early-blight-tomatoes"
+        },
+        {
+          "label": "Clemson Extension · Tomato diseases and disorders",
+          "url": "https://hgic.clemson.edu/factsheet/tomato-diseases-disorders/"
+        }
+      ]
+    },
+    {
+      "id": "late_blight",
+      "name": "Late blight",
+      "kind": "Oomycete disease",
+      "reference_file": "late_blight-01.webp",
+      "mirrored_view": "late_blight-02.webp",
+      "cause": "Late blight is caused by Phytophthora infestans, an oomycete pathogen. It can spread rapidly in cool, wet conditions through airborne spores and water movement.",
+      "visual_pattern": "Large, irregular, dark or water-soaked patches that can expand quickly; pale or white growth may appear at lesion edges on the underside in humid conditions.",
+      "precautions": [
+        "Treat rapidly spreading water-soaked lesions as urgent and inspect nearby plants.",
+        "Avoid handling wet foliage; clean tools and hands between plants.",
+        "Keep suspect plants separate where possible and seek local plant-health confirmation promptly."
+      ],
+      "prevention": [
+        "Use healthy transplants and locally recommended resistant varieties.",
+        "Avoid overhead irrigation and improve airflow.",
+        "Remove and bag confirmed infected material; do not leave it in the field or home compost."
+      ],
+      "urgency_note": "High priority: late blight can spread rapidly. Seek prompt confirmation from a local KVK or plant pathologist.",
+      "extension_sources": [
+        {
+          "label": "Clemson Extension · Tomato diseases and disorders",
+          "url": "https://hgic.clemson.edu/factsheet/tomato-diseases-disorders/"
+        }
+      ]
+    },
+    {
+      "id": "leaf_mold",
+      "name": "Leaf mold",
+      "kind": "Fungal disease",
+      "reference_file": "leaf_mold-01.webp",
+      "mirrored_view": "leaf_mold-02.webp",
+      "cause": "Tomato leaf mold is caused by the fungus Passalora fulva. High humidity and poor air movement around foliage favour disease development.",
+      "visual_pattern": "Pale green or yellow patches on the upper surface, with olive, grey or velvety growth on the underside in humid conditions.",
+      "precautions": [
+        "Inspect the underside of leaves; the upper surface alone may not show the full pattern.",
+        "Prune and remove affected lower foliage carefully.",
+        "Reduce prolonged leaf wetness and improve air circulation."
+      ],
+      "prevention": [
+        "Space and train plants to improve airflow.",
+        "Use drip or soil-level irrigation rather than wetting leaves.",
+        "Remove crop debris at the end of the season and consider resistant varieties."
+      ],
+      "urgency_note": "Review humidity and underside leaf growth before deciding on treatment.",
+      "extension_sources": [
+        {
+          "label": "Clemson Extension · Tomato diseases and disorders",
+          "url": "https://hgic.clemson.edu/factsheet/tomato-diseases-disorders/"
+        }
+      ]
+    },
+    {
+      "id": "septoria_leaf_spot",
+      "name": "Septoria leaf spot",
+      "kind": "Fungal disease",
+      "reference_file": "septoria_leaf_spot-01.webp",
+      "mirrored_view": "septoria_leaf_spot-02.webp",
+      "cause": "Septoria leaf spot is caused by the fungus Septoria lycopersici. Spores can splash from infected debris and spread when foliage is repeatedly wetted.",
+      "visual_pattern": "Many small, round spots with dark margins and pale grey or tan centres; tiny dark specks may be visible in the centres, often on lower leaves first.",
+      "precautions": [
+        "Remove infected lower leaves and dispose of them away from the crop.",
+        "Water at the base and avoid overhead irrigation.",
+        "Mulch to reduce splash and avoid working among wet plants."
+      ],
+      "prevention": [
+        "Keep adequate spacing and remove volunteer tomato plants.",
+        "Rotate crops and clear infected plant debris.",
+        "Monitor lower leaves after rain or prolonged wet weather."
+      ],
+      "urgency_note": "Wet weather can favour spread; monitor new growth and nearby plants.",
+      "extension_sources": [
+        {
+          "label": "University of Maryland Extension · Septoria leaf spot",
+          "url": "https://dev.extension.umd.edu/resource/septoria-leaf-spot-tomatoes"
+        }
+      ]
+    },
+    {
+      "id": "spider_mites",
+      "name": "Spider mite damage",
+      "kind": "Pest damage",
+      "reference_file": "spider_mites-01.webp",
+      "mirrored_view": "spider_mites-02.webp",
+      "cause": "Spider mites are tiny sap-feeding arachnids, commonly including the two-spotted spider mite. Hot, dusty conditions and water-stressed plants can worsen damage.",
+      "visual_pattern": "Fine pale stippling across leaves, bronzing or yellowing, and sometimes delicate webbing, especially on leaf undersides.",
+      "precautions": [
+        "Use a hand lens to inspect leaf undersides for moving mites and eggs before treating.",
+        "Avoid drought stress and reduce dust around the crop.",
+        "Preserve beneficial predatory mites and insects."
+      ],
+      "prevention": [
+        "Check the underside of leaves regularly, especially in hot, dry weather.",
+        "Keep soil moisture appropriate for the crop; do not overwater.",
+        "If confirmed, use a targeted, locally labelled approach and protect natural enemies."
+      ],
+      "urgency_note": "Confirm mites with a hand lens; stippling alone can have other causes.",
+      "extension_sources": [
+        {
+          "label": "UC Integrated Pest Management · Spider mites",
+          "url": "https://ipm.ucanr.edu/home-and-landscape/spider-mites/"
+        }
+      ]
+    },
+    {
+      "id": "target_spot",
+      "name": "Target spot",
+      "kind": "Fungal disease",
+      "reference_file": "target_spot-01.webp",
+      "mirrored_view": "target_spot-02.webp",
+      "cause": "Target spot is associated with the fungus Corynespora cassiicola. Wet foliage and humid conditions can support infection and lesion development.",
+      "visual_pattern": "Small dark spots that enlarge into brown or grey lesions with concentric rings and sometimes yellow halos.",
+      "precautions": [
+        "Remove affected lower leaves and keep foliage as dry as practical.",
+        "Avoid splash irrigation and disinfect tools after pruning.",
+        "Check other leaves for similar ringed lesions."
+      ],
+      "prevention": [
+        "Improve plant spacing and airflow.",
+        "Remove infected residue and manage volunteer host plants.",
+        "Use clean planting material and follow local crop-rotation advice."
+      ],
+      "urgency_note": "Compare lesion size and ring pattern with early blight; the two can look similar.",
+      "extension_sources": [
+        {
+          "label": "University of Florida IFAS · Target spot of tomato",
+          "url": "https://ask.ifas.ufl.edu/publication/pp351"
+        }
+      ]
+    },
+    {
+      "id": "yellow_leaf_curl_virus",
+      "name": "Tomato yellow leaf curl virus",
+      "kind": "Viral disease",
+      "reference_file": "yellow_leaf_curl_virus-01.webp",
+      "mirrored_view": "yellow_leaf_curl_virus-02.webp",
+      "cause": "Tomato yellow leaf curl virus is transmitted by whiteflies. Infection can cause curling, yellowing, smaller new leaves, stunting and flower drop.",
+      "visual_pattern": "Young leaves curl and become smaller, with yellow edges or general yellowing; the plant may become stunted.",
+      "precautions": [
+        "Inspect the undersides of leaves for whiteflies and immature stages.",
+        "Avoid moving suspect transplants between plots.",
+        "Separate suspect plants and seek confirmation before removing valuable plants."
+      ],
+      "prevention": [
+        "Use healthy transplants and locally adapted resistant varieties where available.",
+        "Monitor whiteflies and use physical barriers or reflective mulch where suitable.",
+        "Remove confirmed infected plants and manage volunteer host plants."
+      ],
+      "urgency_note": "There is no curative spray for a virus; focus on confirmation and limiting vector spread.",
+      "extension_sources": [
+        {
+          "label": "NC State Extension · Tomato yellow leaf curl virus",
+          "url": "https://content.ces.ncsu.edu/tomato-yellow-leaf-curl-virus"
+        }
+      ]
+    },
+    {
+      "id": "mosaic_virus",
+      "name": "Tomato mosaic virus",
+      "kind": "Viral disease",
+      "reference_file": "mosaic_virus-01.webp",
+      "mirrored_view": "mosaic_virus-02.webp",
+      "cause": "Tomato mosaic symptoms are associated with tobamoviruses such as Tomato mosaic virus. Virus can spread through contaminated hands, tools, plant contact and infected planting material.",
+      "visual_pattern": "Irregular light and dark green mottling; leaflets may be narrow, distorted or unevenly developed.",
+      "precautions": [
+        "Avoid touching healthy plants after handling a suspect plant until hands and tools are cleaned.",
+        "Do not save seed from suspect plants.",
+        "Seek confirmation because nutrient stress and other viruses can look similar."
+      ],
+      "prevention": [
+        "Use certified clean seed and healthy transplants.",
+        "Clean tools and work from healthy rows toward suspect rows.",
+        "Remove confirmed infected plants and manage crop residues."
+      ],
+      "urgency_note": "Viruses have no direct curative treatment; confirm the cause before major action.",
+      "extension_sources": [
+        {
+          "label": "Clemson Extension · Tomato virus infections",
+          "url": "https://hgic.clemson.edu/factsheet/tomato-diseases-disorders/"
+        }
+      ]
+    },
+    {
+      "id": "healthy",
+      "name": "Healthy reference",
+      "kind": "Healthy appearance",
+      "reference_file": "healthy-01.webp",
+      "mirrored_view": "healthy-02.webp",
+      "cause": "The photograph resembles the healthy tomato-leaf reference more than the listed disease references. This does not rule out early disease, pests, nutrient issues or root problems.",
+      "visual_pattern": "No strong visible disease pattern is established from this single leaf image.",
+      "precautions": [
+        "Continue checking both leaf surfaces and new growth.",
+        "Look at several leaves from different parts of the plant.",
+        "Record any new spots, curling or yellowing with a fresh photograph."
+      ],
+      "prevention": [
+        "Keep irrigation consistent with crop need and field conditions.",
+        "Maintain airflow and field sanitation.",
+        "Inspect regularly for early symptoms."
+      ],
+      "urgency_note": "No disease pattern was clearly matched; keep monitoring rather than applying a treatment.",
+      "extension_sources": [
+        {
+          "label": "TomatoAnswers · Tomato leaf reference guide",
+          "url": "https://tomatoanswers.com/tools/tomato-leaf-disease-detector/"
+        }
+      ]
+    }
+  ]
+}

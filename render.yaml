@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: farm-voice-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.2
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEVICE_API_KEY
+        generateValue: true
+      - key: CONTROL_PASSWORD
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

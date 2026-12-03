@@ -1,0 +1,12 @@
+{
+  "count": 20,
+  "source_classes": 10,
+  "source_type": "synthetic_ai_generated_reference_illustrations",
+  "augmentation": "Each synthetic sample illustration has an original and horizontally mirrored view.",
+  "attribution": "The ten bundled tomato-leaf reference illustrations were generated specifically for Farm Voice as synthetic examples. Each is paired with a horizontally mirrored comparison view. They are not PlantVillage photographs or verified field specimens and must not be treated as scientific evidence or a validated diagnostic dataset.",
+  "source_page": null,
+  "symptom_guide": "https://tomatoanswers.com/tools/tomato-leaf-disease-detector/",
+  "guide_file": "disease-guide.json",
+  "displayed_in_page": false,
+  "generated_at": "2026-12-03T21:29:23.434434+00:00"
+}

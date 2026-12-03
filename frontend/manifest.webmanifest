@@ -1,0 +1,14 @@
+{
+  "name": "Farm Voice — Field Intelligence",
+  "short_name": "Farm Voice",
+  "description": "A connected field workspace for real sensor monitoring, crop photography and irrigation control.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b120e",
+  "theme_color": "#0b120e",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

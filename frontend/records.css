@@ -1,0 +1,77 @@
+/* Farm Voice — crop journal, irrigation history and watering-cycle workspace */
+.records-page-intro{margin-bottom:17px}
+.records-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px;color:#819181;font-size:8px}
+.records-local-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid rgba(185,217,138,.2);border-radius:99px;background:rgba(185,217,138,.06);color:#c1d5a5;font-size:7px;font-weight:800;letter-spacing:1px}
+.records-local-badge i{width:6px;height:6px;border-radius:50%;background:#a8dc70;box-shadow:0 0 0 4px rgba(168,220,112,.11)}
+.records-tabs{display:flex;gap:6px;overflow-x:auto;padding:5px;margin-bottom:16px;border:1px solid var(--fv-line);border-radius:10px;background:#0c1710;scrollbar-width:thin}
+.records-tab{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;flex:1 0 auto;padding:0 14px;border:1px solid transparent;border-radius:7px;background:transparent;color:#879587;font:700 9px var(--font);white-space:nowrap;cursor:pointer;transition:.18s ease}
+.records-tab .icon{width:15px;height:15px}
+.records-tab:hover{background:rgba(185,217,138,.06);color:#eaf2e5}
+.records-tab.active{border-color:rgba(175,223,128,.25);background:linear-gradient(110deg,rgba(72,119,56,.34),rgba(35,73,42,.28));color:#e1efcf;box-shadow:inset 0 0 0 1px rgba(198,232,158,.04)}
+.records-panel{display:none;animation:recordsIn .24s ease both}
+.records-panel.active{display:block}
+.records-panel[hidden]{display:none!important}
+@keyframes recordsIn{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.records-panel-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:22px 0 14px}
+.records-panel-heading h2{margin:4px 0 6px;color:#e8eee4;font:600 25px/1.15 var(--editorial);letter-spacing:-.4px}
+.records-panel-heading p{max-width:650px;margin:0;color:#829181;font-size:9px;line-height:1.65}
+.records-panel-count{display:flex;flex-direction:column;align-items:flex-end;flex:0 0 auto;padding:8px 12px;border:1px solid var(--fv-line);border-radius:8px;background:rgba(255,255,255,.02)}
+.records-panel-count b{color:#e4edda;font:600 23px var(--display);font-variant-numeric:tabular-nums}
+.records-panel-count span{color:#819180;font-size:7px;letter-spacing:1px;text-transform:uppercase}
+.records-crop-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(245px,.7fr);gap:13px;margin-bottom:13px}
+.records-form-card,.records-crop-note-card{padding:19px}
+.records-form-index{color:#788b73;font-size:8px;font-weight:800;letter-spacing:1.4px}
+.records-form{margin-top:14px}
+.records-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.records-field{display:flex;flex-direction:column;gap:6px;color:#a4b49f;font-size:8px;font-weight:700;letter-spacing:.35px}
+.records-field>span{display:inline;color:#c9d9a7}
+.records-field-wide{grid-column:1/-1}
+.records-field input,.records-field select,.records-field textarea{width:100%;min-width:0;min-height:39px;padding:9px 11px;border:1px solid rgba(170,211,158,.18);border-radius:7px;outline:none;background:#09170f;color:#e7eee2;font:500 9px var(--font);letter-spacing:0}
+.records-field textarea{min-height:78px;resize:vertical;line-height:1.55}
+.records-field input:focus,.records-field select:focus,.records-field textarea:focus{border-color:rgba(141,243,92,.58);box-shadow:0 0 0 3px rgba(141,243,92,.08)}
+.records-field input::placeholder,.records-field textarea::placeholder{color:#586b5a}
+.records-field select option{background:#10251b;color:#eef6ea}
+.records-form-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:13px;border-top:1px solid var(--fv-line)}
+.records-form-footer>span{color:#728371;font-size:7px}
+.records-form-footer .button{min-height:36px;padding:0 13px;font-size:8px}
+.records-crop-note-card{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(185,217,138,.065),rgba(255,255,255,.015) 55%),#111d15}
+.records-crop-note-card h3{max-width:250px;margin:10px 0;color:#e7eee1;font:600 20px/1.18 var(--editorial)}
+.records-crop-note-card>p{color:#8b9b87;font-size:9px;line-height:1.75}
+.records-guide-steps{display:grid;gap:12px;margin:18px 0}
+.records-guide-steps>div{display:flex;align-items:center;gap:10px}
+.records-guide-steps>div>b{display:grid;place-items:center;width:27px;height:27px;flex:0 0 auto;border:1px solid rgba(185,217,138,.2);border-radius:7px;color:#c9dca7;font-size:8px}
+.records-guide-steps span{display:grid;gap:3px}
+.records-guide-steps strong{color:#d4e0cf;font-size:9px}
+.records-guide-steps small{color:#7d8e7b;font-size:8px}
+.records-note{display:flex;align-items:flex-start;gap:9px;padding:11px;border:1px solid rgba(185,217,138,.15);border-radius:7px;background:rgba(185,217,138,.045);color:#95a58e;font-size:8px;line-height:1.6}
+.records-note .icon{width:14px;height:14px;flex:0 0 auto;color:#c3d99b}
+.records-table-card{margin-top:13px;padding:18px}
+.records-table-card table{min-width:740px}
+.records-table-card td{vertical-align:middle}
+.records-delete{padding:5px 8px;border:1px solid rgba(255,140,120,.2);border-radius:5px;background:rgba(255,140,120,.045);color:#d49b8b;font-size:7px;cursor:pointer}
+.records-delete:hover{background:rgba(255,140,120,.12);color:#ffd0c5}
+.records-metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.records-metric-grid-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.records-metric{display:flex;flex-direction:column;gap:5px;min-width:0;padding:15px;border:1px solid var(--fv-line);border-radius:9px;background:linear-gradient(145deg,rgba(185,217,138,.045),rgba(255,255,255,.012)),#111c15}
+.records-metric>span{color:#81917e;font-size:7px;font-weight:800;letter-spacing:1.05px}
+.records-metric>b{color:#e8f0e2;font:600 24px var(--display);font-variant-numeric:tabular-nums}
+.records-metric>small{color:#778875;font-size:8px}
+.records-explainer{display:flex;align-items:flex-start;gap:12px;padding:14px;margin:13px 0;background:rgba(185,217,138,.035)}
+.records-explainer-icon{display:grid;place-items:center;width:34px;height:34px;flex:0 0 auto;border:1px solid rgba(185,217,138,.17);border-radius:8px;color:#c8dc9f}
+.records-explainer-icon .icon{width:17px;height:17px}
+.records-explainer b{color:#dbe8d4;font-size:9px}
+.records-explainer p{margin:5px 0 0;color:#899a87;font-size:8px;line-height:1.7}
+.active-cycle-card{padding:19px;margin:14px 0;background:radial-gradient(ellipse at 92% 0%,rgba(115,173,72,.12),transparent 45%),#111d15}
+.active-cycle-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.active-cycle-top h3{margin:5px 0 0;color:#ecf3e8;font:600 19px var(--editorial)}
+.cycle-status-pill{padding:6px 9px;border:1px solid rgba(150,170,140,.2);border-radius:99px;color:#9aaa93;font-size:7px;font-weight:800;letter-spacing:1px}
+.cycle-status-pill.running{border-color:rgba(166,225,110,.35);background:rgba(166,225,110,.08);color:#c8e69e}
+.active-cycle-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:17px 0 12px}
+.active-cycle-grid>div{display:grid;gap:5px;padding:10px;border:1px solid rgba(255,255,255,.06);border-radius:7px;background:rgba(255,255,255,.018)}
+.active-cycle-grid span{color:#7d8d7b;font-size:6px;font-weight:800;letter-spacing:.9px}
+.active-cycle-grid b{color:#e0ead8;font:600 13px var(--display);overflow-wrap:anywhere}
+.active-cycle-card>p{margin:0;color:#829181;font-size:8px;line-height:1.6}
+.records-panel .table-empty{padding:19px;text-align:center}
+@media(max-width:1050px){.records-crop-layout{grid-template-columns:minmax(0,1.1fr) minmax(220px,.9fr)}.records-metric-grid-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.records-topline{align-items:flex-start;flex-direction:column;gap:7px}.records-tabs{margin-left:-2px;margin-right:-2px}.records-tab{min-height:38px;padding:0 11px;font-size:8px}.records-panel-heading{align-items:flex-start}.records-panel-heading h2{font-size:22px}.records-panel-heading p{font-size:8px}.records-crop-layout{grid-template-columns:1fr}.records-form-card,.records-crop-note-card,.records-table-card{padding:14px}.records-field-grid{gap:10px}.records-metric-grid,.records-metric-grid-four{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.records-metric{padding:12px}.records-metric>b{font-size:21px}.records-explainer{padding:12px}.active-cycle-card{padding:14px}.active-cycle-top h3{font-size:16px}.active-cycle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.records-field-grid{grid-template-columns:1fr}.records-field-wide{grid-column:auto}.records-form-footer{align-items:flex-start;flex-direction:column}.records-form-footer .button{width:100%;justify-content:center}.records-panel-count{padding:7px 9px}.records-panel-count b{font-size:19px}}
